@@ -1,5 +1,5 @@
 /* Svenska Hack: mở được khi không có mạng. Có mạng thì luôn lấy bản mới nhất. */
-const C = 'svh-shell-202612270825';
+const C = 'svh-shell-202612271527';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-180.png', 'a/index.json'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x.startsWith('svh-shell-') && x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

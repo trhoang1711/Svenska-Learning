@@ -56,7 +56,7 @@ a{color:var(--accent-text)}
 
 /* nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.nav .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);height:var(--nav-h)}
+.nav .in{max-width:720px;margin:0 auto;display:grid;grid-template-columns:repeat(6,1fr);height:var(--nav-h)}
 .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.66rem;font-weight:600;color:var(--muted);position:relative}
 .nav button svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .nav button[aria-current=page]{color:var(--accent-text)}
@@ -413,6 +413,12 @@ button:active:not(:disabled){transform:scale(.97);filter:brightness(.96)}
 .txl>span{display:block}
 .txl:hover{background:var(--card2)}
 .txl.on{background:var(--ok-bg)}
+.snds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.snds button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:6px 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.snds b{font-size:1.45rem;line-height:1.1;color:var(--accent-text)}
+.snds span{font-size:.68rem;line-height:1.2;color:var(--muted);text-align:center}
+.snds button.on{border-color:var(--accent-text);box-shadow:inset 0 0 0 1px var(--accent-text)}
+@media (min-width:600px){.snds{grid-template-columns:repeat(7,1fr)}}
 
 </style>
 </head>
@@ -1118,7 +1124,7 @@ const SOUNDS = [
   { id: 'oe', letter: 'ö', title: 'ö — chu môi, đọc "ê"',
     tip: 'Đặt lưỡi như đọc "ê", rồi CHU MÔI tròn lại. Âm nghe giữa "ơ" và "ê".',
     viet: '≈ "ơ" tròn môi (như "ơ" trong "mơ" + chu môi)',
-    words: [['öl', 'bia', 'ơl'], ['öga', 'con mắt', 'ơ-ga'], ['möte', 'cuộc họp', 'mơ-tê'], ['bröd', 'bánh mì', 'brơ-đ']] },
+    words: [['öra', 'tai', 'ơ-ra'], ['öga', 'con mắt', 'ơ-ga'], ['möte', 'cuộc họp', 'mơ-tê'], ['bröd', 'bánh mì', 'brơ-đ']] },
   { id: 'sj', letter: 'sj', title: 'sj — âm gió cổ họng (ɧ)',
     tip: 'Âm khó nhất! Môi chu nhẹ, lưỡi lùi giữa miệng, thổi gió như "xh" (giữa "x" và "h"). Không phải "s" cũng không phải "ch". Cũng gặp ở "sk" trước e/i/y/ä/ö (skön) và "stj".',
     viet: '≈ "xh" gió, môi hơi chu',
@@ -4706,7 +4712,7 @@ const TRACKS = {
   const _html = {};
   function setHTML(id, h) { if (_html[id] === h) return; _html[id] = h; $('#' + id).innerHTML = h; }
   function paintNav() {
-    setHTML('nav', `<div class="in">${TABS.map(t => `<button data-act="tab" data-v="${t[0]}" ${UI.tab === t[0] || (t[0] === 'hub' && ['lessons', 'lego', 'lab', 'type', 'dict', 'read'].includes(UI.tab)) ? 'aria-current="page"' : ''}>${ic(t[2])}<span>${t[1]}</span>${t[0] === 'review' ? '<i class="badge-n" id="nav-review-badge" style="display:none"></i>' : ''}</button>`).join('')}</div>`);
+    setHTML('nav', `<div class="in">${TABS.map(t => `<button data-act="tab" data-v="${t[0]}" ${UI.tab === t[0] || (t[0] === 'hub' && ['lessons', 'lego', 'type', 'dict', 'read'].includes(UI.tab)) ? 'aria-current="page"' : ''}>${ic(t[2])}<span>${t[1]}</span>${t[0] === 'review' ? '<i class="badge-n" id="nav-review-badge" style="display:none"></i>' : ''}</button>`).join('')}</div>`);
   }
 
   /* =============== VIEW: TỔNG QUAN =============== */
@@ -4902,16 +4908,35 @@ const TRACKS = {
     const lcs = dp[n][m]; const acc = Math.round(100 * lcs / Math.max(n, m, 1));
     return { ta, ub, acc };
   }
+  /* mỗi âm một màn hình: gộp mô tả khẩu hình, từ mẫu và cặp dễ nhầm */
+  let _snd = null;
+  function sndList() {
+    if (_snd) return _snd; const W = sv => { const w = WORDS.find(x => x.sv === sv); return [sv, w.meaning_vi, w.phonetic_vi]; };
+    const D = id => SOUNDS.find(x => x.id === id), P = id => PRON_VN.find(x => x.id === id);
+    const mk = (id, l, vi, d, p, ws, how) => ({ id, l, vi, t: d ? d.title : p.title, tip: how || (d ? d.tip : p.how), near: d ? d.viet : '', words: ws ? ws.map(W) : d.words, pairs: p ? p.pairs : [] });
+    const sj = P('sj').pairs; const pick = n => ({ pairs: sj.filter(x => n.includes(x[0])) });
+    _snd = [mk('aa', 'å', 'như "ô"', D('aa'), P('å')), mk('ae', 'ä', 'như "e" mở', D('ae'), null), mk('oe', 'ö', '"ơ" chu môi', D('oe'), P('ö')), mk('y', 'y', '"i" chu môi', null, P('y'), ['ny', 'fyra', 'syster', 'kyckling']), mk('u', 'u', 'giữa "ư" và "uy"', null, P('u'), ['hus', 'du', 'ute', 'gul']), mk('sj', 'sj', 'gió ở họng', D('sj'), pick(['sjö'])), mk('tj', 'tj', '"xi" nhẹ', D('tj'), pick(['kär', 'tjock']))];
+    return _snd;
+  }
+  const sndCur = () => sndList().find(x => x.id === UI.lab.snd) || sndList()[0];
+  const recList = () => (UI.lab.sec || 'am') === 'am' ? [...new Set(sndCur().words.map(w => w[0]).concat(...sndCur().pairs.map(p => [p[0], p[1]])))] : REC_TARGETS;
+  const sndTiles = cur => `<div class="snds">${sndList().map(x => `<button class="${cur === x.id ? 'on' : ''}" data-act="lab-snd" data-v="${x.id}" aria-label="Luyện âm ${x.l}"><b lang="sv">${x.l}</b><span>${esc(x.vi)}</span></button>`).join('')}</div>`;
+  function viewSound() {
+    const L = sndList(), x = sndCur(), i = L.indexOf(x); const bar = pnBar('snd', i, L.length, true, ['← Âm trước', 'Âm sau →']);
+    return `${sndTiles(x.id)}<section class="card">${bar}<div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="big-letter" lang="sv">${x.l}</div><div class="grow"><h3>${esc(x.t)}</h3>${x.near ? `<div class="small"><b>Gần giống:</b> ${esc(x.near)}</div>` : ''}</div></div>
+      <div class="hack">👄 <b>Khẩu hình:</b> ${esc(x.tip)}</div><b>1. Nghe rồi nói theo, mỗi từ hai lần</b>
+      ${x.words.map(w => `<div class="row between" style="padding:7px 0;border-top:1px solid var(--line)"><div><b style="font-size:1.12rem" lang="sv">${esc(w[0])}</b> <span class="muted small">${esc(w[1])} · gần giống: ${esc(w[2])}</span></div>${spk(w[0])}</div>`).join('')}
+      ${x.pairs.length ? `<div style="margin-top:12px"><b>2. Hai từ này khác nhau ở đâu?</b></div>${x.pairs.map(p => `<div class="pv">${[0, 1].map(k => `<button class="choice" data-say="${esc(p[k])}" data-rate="0.75" style="text-align:center"><b style="font-size:1.2rem" lang="sv">${esc(p[k])}</b> 🔊<span class="vi">${esc(p[k + 2])}</span></button>`).join('')}</div>`).join('')}` : ''}</section>
+      ${recCard(x.pairs.length ? '3. Thu âm, so với giọng mẫu' : '2. Thu âm, so với giọng mẫu')}`;
+  }
   function viewLab() {
-    const D = UI.lab; let h = '<div class="stack">';
-    h += `<section class="card"><h3>🔤 Bảng chữ cái — bấm để nghe</h3><div class="letters" style="margin-top:10px">${ALPHABET.map(l => `<button class="${'ÅÄÖ'.includes(l) ? 'sp' : ''}" data-say="${l}" data-rate="0.75">${l}</button>`).join('')}</div>
-      <p class="small muted" style="margin:8px 0 0">3 chữ vàng <b>Å Ä Ö</b> nằm cuối bảng — không phải biến thể của a/o mà là chữ cái riêng.</p></section>`;
-    h += SOUNDS.map(s => `<section class="card"><div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="big-letter">${esc(s.letter)}</div><div class="grow"><h3>${esc(s.title)}</h3><div class="small"><b>Gần giống:</b> ${esc(s.viet)}</div></div></div>
-      <div class="hack">👄 <b>Mẹo khẩu hình:</b> ${esc(s.tip)}</div>
-      ${s.words.map(w => `<div class="row between" style="padding:6px 0;border-top:1px solid var(--line)"><div><b>${esc(w[0])}</b> <span class="muted small">${esc(w[1])} · bồi: ${esc(w[2])}</span></div>${spk(w[0])}</div>`).join('')}</section>`).join('');
-    h += `<section class="card"><h3>🌀 Luyện líu lưỡi (sj)</h3><p style="margin:6px 0;font-weight:700;font-size:1.15rem">${esc(TWISTER.sv)}</p><p class="small muted" style="margin:0 0 8px">${esc(TWISTER.vi)}</p>${spk(TWISTER.sv, true)}
-      <hr class="hr"><h3>🎵 Pitch accent (giai điệu từ)</h3><p class="small" style="margin:6px 0">${esc(MINIMAL_PAIR.note)}</p>${spk(MINIMAL_PAIR.sv)}</section>`;
-    h += labExtras();
+    const D = UI.lab; const sec = D.sec || 'am';
+    let h = `<div class="stack"><h1 style="font-size:1.4rem;margin:2px 2px 0">👄 Phát âm</h1>${chips([['am', 'Từng âm'], ['tai', 'Thử tai'], ['noi', 'Thu âm câu'], ['go', 'Nghe & gõ'], ['abc', 'Chữ cái & lỗi hay gặp']], sec, 'lab-sec')}`;
+    if (sec === 'am') return h + viewSound() + '</div>';
+    if (sec === 'tai') return h + pronQuiz() + labPairs() + '</div>';
+    if (sec === 'noi') return h + recCard('🎙️ Thu âm & so giọng') + `<section class="card"><h3>🌀 Luyện líu lưỡi (sj)</h3><p style="margin:6px 0;font-weight:700;font-size:1.15rem">${esc(TWISTER.sv)}</p><p class="small muted" style="margin:0 0 8px">${esc(TWISTER.vi)}</p>${spk(TWISTER.sv, true)}</section></div>`;
+    if (sec === 'abc') return h + `<section class="card"><h3>🔤 Bảng chữ cái, bấm để nghe</h3><div class="letters" style="margin-top:10px">${ALPHABET.map(l => `<button class="${'ÅÄÖ'.includes(l) ? 'sp' : ''}" data-say="${l}" data-rate="0.75">${l}</button>`).join('')}</div>
+      <p class="small muted" style="margin:8px 0 0">3 chữ vàng <b>Å Ä Ö</b> nằm cuối bảng, là chữ cái riêng chứ không phải biến thể của a/o.</p></section>${labRadar()}<section class="card"><h3>🎵 Giai điệu từ (pitch accent)</h3><p class="small" style="margin:6px 0">${esc(MINIMAL_PAIR.note)}</p>${spk(MINIMAL_PAIR.sv)}</section></div>`;
     h += `<section class="card"><h3>✍️ Nghe & Gõ lại (Dictation)</h3>`;
     if (!D.dictId) {
       h += `<p class="small muted" style="margin:4px 0 8px">Nghe câu (thử 0.75× trước), gõ lại đúng chính tả. Chấm từng ký tự.</p>${DICTATION.map((d, i) => `<button class="card flat topic" style="margin-bottom:6px" data-act="dict-open" data-v="${d.id}"><span class="ic">${(S.dict[d.id] || 0) >= 97 ? '✅' : '🎧'}</span><span class="grow"><b>Câu ${i + 1}</b> ${lvBadge(d.level)}<span class="small muted" style="display:block">${S.dict[d.id] ? 'Điểm cao nhất: ' + S.dict[d.id] + '%' : 'Chưa làm'}</span></span></button>`).join('')}`;
@@ -5349,8 +5374,7 @@ const TRACKS = {
   /* ---------- 4) Lab nâng cấp ---------- */
   const recSupported = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && typeof MediaRecorder !== 'undefined');
   const REC = { mr: null, chunks: [], url: null, state: 'idle', err: '', target: 0, t: null, audio: null };
-  function labExtras() { return pronVN() + labExtras0(); }
-  function labExtras0() {
+  function labPairs() {
     const M = UI.lab.mp; let h = '';
     h += `<section class="card"><h3>👂 Cặp tối thiểu (Minimal Pairs): dài vs ngắn</h3><div class="hack">📏 ${esc(MP_RULE)}</div>
       ${MINPAIRS.map(p => `<div class="row between" style="padding:8px 0;border-top:1px solid var(--line)"><div><b>${esc(p.a.show)}</b> <span class="small muted">${esc(p.a.vi)} · nguyên âm DÀI</span><br><b>${esc(p.b.show)}</b> <span class="small muted">${esc(p.b.vi)} · nguyên âm NGẮN</span></div><div class="stack" style="display:flex;flex-direction:column;gap:4px"><button class="btn sm" data-say="${esc(p.a.sv)}" data-rate="0.75">🔊 ${esc(p.a.sv)}</button><button class="btn sm" data-say="${esc(p.b.sv)}" data-rate="0.75">🔊 ${esc(p.b.sv)}</button></div></div>`).join('')}
@@ -5364,10 +5388,11 @@ const TRACKS = {
         <div class="grid2">${['a', 'b'].map(s => `<button class="choice" data-act="mp-ans" data-v="${s}" ${M.ans ? 'disabled' : ''} style="${M.ans && s === M.cur.side ? 'border-color:var(--ok);background:var(--ok-bg)' : (M.ans === s && s !== M.cur.side ? 'border-color:var(--bad);background:var(--bad-bg)' : '')}">${esc(p[s].show)}<span class="vi">${esc(p[s].vi)}</span></button>`).join('')}</div>`;
       if (M.ans) h += `<div class="fb ${M.ans === M.cur.side ? 'ok' : 'no'}"><b>${M.ans === M.cur.side ? '✅ Đúng!' : '❌ Chưa đúng.'}</b> Bạn đã nghe: <b>${esc(w.show)}</b> (${esc(w.vi)}) — nguyên âm ${w.long ? 'DÀI' : 'NGẮN'}.</div><button class="btn primary block" style="margin-top:8px" data-act="mp-next">${M.n + 1 >= MP_TOTAL ? 'Xem kết quả' : 'Câu tiếp →'}</button>`;
     }
-    h += '</section>';
-    /* thu âm */
-    const tg = REC_TARGETS[REC.target];
-    h += `<section class="card"><h3>🎙️ Thu âm & So giọng</h3>${chips(REC_TARGETS.map((t, i) => [String(i), t]), String(REC.target), 'rec-target')}
+    return h + '</section>';
+  }
+  function recCard(title) {
+    const list = recList(); if (REC.target >= list.length) REC.target = 0; const tg = list[REC.target]; let h = '';
+    h += `<section class="card"><h3>${esc(title)}</h3>${chips(list.map((t, i) => [String(i), t]), String(REC.target), 'rec-target')}
       <div style="font-weight:800;font-size:1.25rem;margin:6px 0">${esc(tg)}</div><div class="row">${spk(tg)}</div>`;
     if (!recSupported()) h += `<div class="fb no" style="margin-top:8px">Trình duyệt này không hỗ trợ thu âm (MediaRecorder/micro). Bạn vẫn có thể luyện bằng cách nghe mẫu rồi nhại lại to thành tiếng.</div>`;
     else {
@@ -5376,14 +5401,15 @@ const TRACKS = {
       if (REC.state === 'ready' && REC.url) h += `<div class="row" style="margin-top:8px"><button class="btn sm" data-act="rec-play">▶ Nghe giọng mình</button><button class="btn sm accent" data-act="rec-ab">🔁 So giọng: Mẫu → Bạn</button></div><p class="tiny muted" style="margin:6px 0 0">Bản thu chỉ nằm trên máy bạn, không gửi đi đâu.</p>`;
     }
     if (REC.err) h += `<div class="fb no" style="margin-top:8px">${esc(REC.err)}</div>`;
-    h += '</section>';
-    /* radar */
-    h += `<section class="card"><h3>📡 Radar lỗi người Việt</h3><p class="small muted" style="margin:4px 0 8px">4 lỗi hay gặp nhất — rà nhanh trước khi nói.</p>
+    return h + '</section>';
+  }
+  function labRadar() {
+    return `<section class="card"><h3>📡 Radar lỗi người Việt</h3><p class="small muted" style="margin:4px 0 8px">4 lỗi hay gặp nhất — rà nhanh trước khi nói.</p>
       ${RADAR.map(r => `<div style="padding:8px 0;border-top:1px solid var(--line)"><b>${esc(r.title)}</b><div class="small" style="color:var(--bad)">${esc(r.wrong)}</div><div class="small">${esc(r.fix)}</div><div class="row" style="margin-top:6px">${r.say.map(t => `<button class="btn sm" data-say="${esc(t)}" data-rate="0.75">🔊 ${esc(t)}</button>`).join('')}</div></div>`).join('')}</section>`;
-    return h;
   }
   const MP_TOTAL = 8;
   function mpNewQ() { UI.lab.mp.cur = { pi: Math.floor(Math.random() * MINPAIRS.length), side: Math.random() < 0.5 ? 'a' : 'b' }; UI.lab.mp.ans = null; const w = MINPAIRS[UI.lab.mp.cur.pi][UI.lab.mp.cur.side]; speak(w.sv, 0.75); }
+  function recReset() { if (REC.mr && REC.mr.state === 'recording') recStop(); if (REC.state === 'ready') REC.state = 'idle'; REC.target = 0; REC.err = ''; }
   async function recStart() {
     if (!recSupported()) { REC.err = 'Trình duyệt không hỗ trợ thu âm. Hãy thử Safari iOS 14.3+ hoặc Chrome bản mới.'; render(true); return; }
     try {
@@ -5596,11 +5622,14 @@ QUY TẮC BẮT BUỘC:
       case 'mp-ans': { const M = UI.lab.mp; if (M.ans) break; M.ans = v; if (v === M.cur.side) { M.score++; addXP(2); } render(true); break; }
       case 'mp-next': { const M = UI.lab.mp; M.n++; if (M.n >= MP_TOTAL) { M.xp = M.score >= 6 ? 5 : 0; if (M.xp) addXP(M.xp); jrAdd('lab', 1); if (M.score > S.mpBest) S.mpBest = M.score; save(); M.ans = null; } else mpNewQ(); render(true); break; }
       case 'mp-close': UI.lab.mp = null; render(true); break;
-      case 'rec-target': REC.target = +v; render(true); break;
+      case 'rec-target': recReset(); REC.target = +v; render(true); break;
+      case 'lab-sec': if (UI.lab.sec !== v) { recReset(); UI.lab.sec = v; } render(true); break;
+      case 'lab-snd': UI.ss = null; if (UI.tab !== 'lab') { UI.lab.sec = 'am'; } if (UI.lab.snd !== v) recReset(); UI.lab.snd = v; if (UI.tab === 'lab') render(true); else go('lab'); break;
+      case 'lab-quiz': UI.lab.sec = 'tai'; UI.lab.pq = null; go('lab'); pronClick('pq-start'); break;
       case 'rec-start': recStart(); break;
       case 'rec-stop': recStop(); break;
       case 'rec-play': recPlay(); break;
-      case 'rec-ab': speakThen(REC_TARGETS[REC.target], 0.75, () => setTimeout(() => recPlay(), 350)); break;
+      case 'rec-ab': speakThen(recList()[REC.target], 0.75, () => setTimeout(() => recPlay(), 350)); break;
       case 'cm-open': cmOpen(); break;
       case 'cm-close': cmClose(); break;
       case 'cm-pause': { const M = UI.cm; if (M) { M.paused = !M.paused; if (M.paused) { try { sayStop(); } catch (e) { /* bỏ qua */ } } paintCM(); } break; }
@@ -5656,6 +5685,7 @@ QUY TẮC BẮT BUỘC:
       case 'vocab': UI.rv.sub = 'srs'; UI.rv.queue = null; UI.rv.test = null; go('review'); break;
       case 'src': UI.rv.sub = 'src'; go('review'); break;
       case 'type': ensureTy(); go('type'); break;
+      case 'lab': UI.lab.sec = 'am'; go('lab'); break;
       default: go(k);
     }
   }
@@ -5882,10 +5912,8 @@ QUY TẮC BẮT BUỘC:
 
 
   /* ---------- Phát âm cho người Việt ---------- */
-  function pronVN() {
-    const Q = UI.lab.pq; let h = `<section class="card"><h3>🇻🇳 Âm khó với người Việt</h3><p class="small muted" style="margin:4px 0 8px">5 nhóm âm người Việt hay nhầm nhất. Bấm 🐢 để nghe chậm, rồi tự nói và so sánh.</p>`;
-    h += PRON_VN.map(g => `<div style="border-top:1px solid var(--line);padding:10px 0"><b>${esc(g.title)}</b><div class="small" style="margin:4px 0 6px">${esc(g.how)}</div>${g.pairs.map(p => `<div class="row" style="flex-wrap:nowrap;align-items:center;justify-content:space-between;padding:4px 0"><div><b>${esc(p[0])}</b> <span class="small muted">${esc(p[2])}</span> · <b>${esc(p[1])}</b> <span class="small muted">${esc(p[3])}</span></div><span class="spk"><button data-say="${esc(p[0])}" data-rate="0.75">🐢 ${esc(p[0])}</button><button data-say="${esc(p[1])}" data-rate="0.75">🐢 ${esc(p[1])}</button></span></div>`).join('')}</div>`).join('');
-    h += '<hr class="hr"><h4>🎧 Thử tai: bạn nghe từ nào?</h4>';
+  function pronQuiz() {
+    const Q = UI.lab.pq; let h = '<section class="card"><h3>🎧 Bạn nghe từ nào?</h3>';
     if (!Q) h += `<p class="small muted" style="margin:6px 0">8 câu, mỗi câu nghe một từ và chọn đúng từ. Tốt nhất: <b>${S.pqBest || 0}/8</b></p><button class="btn sm primary" data-act="pq-start">▶ Bắt đầu</button>`;
     else if (Q.n >= Q.tot) h += `<div class="fb ${Q.score >= 6 ? 'ok' : 'no'}"><b>${Q.score}/${Q.tot}</b> ${Q.xp ? '· +' + Q.xp + ' XP' : ''}<br><span class="small">${Q.score >= 6 ? 'Tai bạn đang phân biệt tốt.' : 'Nghe lại nhóm âm bên trên bằng 🐢 rồi thử lại.'}</span></div><button class="btn sm primary" style="margin-top:8px" data-act="pq-start">Chơi lại</button>`;
     else {
@@ -6186,6 +6214,7 @@ QUY TẮC BẮT BUỘC:
     const step = (list, id) => { const i = list.findIndex(x => x.id === id); const j = i + d; return j >= 0 && j < list.length ? list[j] : null; };
     const wrapStep = (list, id) => { const i = list.findIndex(x => x.id === id); return list[(i + d + list.length) % list.length]; };
     switch (k) {
+      case 'snd': { const n = wrapStep(sndList(), sndCur().id); stopSay(); recReset(); UI.lab.snd = n.id; render(); return true; }
       case 'les': { const n = step(TOPICS, UI.lessons.topic); if (n) { UI.lessons.topic = n.id; UI.lessons.stage = n.stage; jrAdd('lesson', 1); render(); } return true; }
       case 'rd': { const n = step(dTopics(), UI.rd.topic); if (n) { UI.rd.topic = n.id; UI.rd.rev = {}; UI.rd.play = 0; UI.rd.tok = 0; stopSay(); render(); } return true; }
       case 'dlgt': { const n = step(dTopics(), T.topic); if (n) { tkOpen(n.id, T.dn); render(); } return true; }
@@ -6815,6 +6844,7 @@ Bắt đầu ngay bằng câu mở đầu của bạn.`;
         <ol class="hsteps">${s.steps.map((x, i) => (x.t === 'rev' && !due && !res) ? '' : `<li class="${res && i < S.ss.i ? 'on' : ''}"><i>${res && i < S.ss.i ? '✓' : STEP[x.t].e}</i>${esc(x.t === 'rev' && due ? 'Ôn ' + Math.min(trk() === 'k' ? 12 : 20, due) + ' thẻ đến hạn' : stepName(x))}</li>`).join('')}</ol>
         <button class="btn accent block" style="min-height:54px;font-size:1.1rem" data-act="ss-start" data-v="${s.id}">${res ? 'Học tiếp bước ' + (S.ss.i + 1) + ' →' : fresh ? 'Bắt đầu buổi đầu tiên →' : 'Bắt đầu buổi hôm nay →'}</button></section>`;
     }
+    h += `<section class="card"><div class="row between" style="flex-wrap:nowrap"><b>👄 Luyện phát âm</b><button class="lnk small" data-act="nav" data-v="lab">Xem tất cả</button></div><p class="small muted" style="margin:4px 0 8px">Chọn một âm khó, nghe mẫu rồi nói theo.</p>${sndTiles('')}<button class="btn block" style="margin-top:10px" data-act="lab-quiz">🎧 Thử tai 8 câu</button></section>`;
     if (fresh) h += `<section class="card flat"><b>Đã biết chút tiếng Thụy Điển?</b><p class="small muted" style="margin:4px 0 8px">Làm 10 câu trong 2 phút, app đề xuất nên bắt đầu từ tuần nào.</p><button class="btn sm" data-act="pt-open">Kiểm tra trình độ</button></section>
       <section class="card flat"><b>Kiểm tra loa trước khi học</b><p class="small muted" style="margin:4px 0 8px">Bấm nghe thử. Không có tiếng thì tắt chế độ im lặng và tăng âm lượng.</p><div class="row">${spk('Hej! Jag heter Anna.')}<button class="lnk small" data-act="open-settings">Vẫn không nghe được?</button></div></section>`;
     else {
@@ -6853,7 +6883,7 @@ Bắt đầu ngay bằng câu mở đầu của bạn.`;
   /* ---------- Kho bài: mọi công cụ, dùng khi muốn tự luyện thêm ---------- */
   VIEWS.hub = function () {
     const grp = [['Học thêm', [['lessons', '📖', 'Bài học theo chủ đề', TOPICS.length + ' chủ đề, có hội thoại'], ['grammar', '📐', 'Giáo trình ngữ pháp', GRAM.length + ' bài'], ['read', '📰', 'Đọc & dịch', 'Hội thoại song ngữ'], ['chunk', '💼', 'Mẫu câu công sở', CHUNKS.length + ' mẫu'], ['eng', '🇬🇧', 'Mượn sức tiếng Anh', 'Từ cùng gốc, bạn giả'], ['lego', '🧱', 'Xưởng Lego', 'Từ ghép, cụm động từ']]],
-      ['Luyện phản xạ', [['type', '⌨️', 'Gõ câu', 'Nhìn nghĩa, gõ câu'], ['lab', '👂', 'Phát âm', 'Âm khó, chính tả, thu âm'], ['role', '🎙️', 'Giao tiếp', 'Hội thoại, nhại giọng, AI']]],
+      ['Luyện phản xạ', [['type', '⌨️', 'Gõ câu', 'Nhìn nghĩa, gõ câu'], ['role', '🎙️', 'Giao tiếp', 'Hội thoại, nhại giọng, AI']]],
       ['Tra cứu & nguồn ngoài', [['dict', '📕', 'Từ điển', 'Từ và ngữ pháp trong app'], ['src', '🎬', 'Video & nguồn học', RESOURCES.length + ' nguồn chọn lọc']]]];
     return `<div class="stack"><section class="card flat"><h1 style="font-size:1.4rem;margin:0">🧰 Kho bài</h1><p class="small muted" style="margin:4px 0 0">Dùng khi muốn luyện thêm. Buổi học hằng ngày đã tự lấy bài từ đây, bạn không bắt buộc phải vào.</p></section>
       ${grp.map(g => `<h3 style="margin:6px 2px 0">${g[0]}</h3><div class="hub">${g[1].map(x => `<button class="card" data-act="nav" data-v="${x[0]}"><span class="ic">${x[1]}</span><b>${esc(x[2])}</b><span class="small muted">${esc(x[3])}</span></button>`).join('')}</div>`).join('')}
@@ -6862,9 +6892,9 @@ Bắt đầu ngay bằng câu mở đầu của bạn.`;
 
   /* ---------- điều hướng gọn: 5 mục ---------- */
   ICONS.map = '<path d="M9 4 3 6.5v13L9 17l6 3 6-2.500v-13L15 7z"/><path d="M9 4v13M15 7v13"/>'; ICONS.grid = '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>';
-  TABS.splice(0, TABS.length, ['dash', 'Hôm nay', 'home'], ['path', 'Lộ trình', 'map'], ['review', 'Ôn tập', 'cards'], ['role', 'Luyện nói', 'chat'], ['hub', 'Kho bài', 'grid']);
+  TABS.splice(0, TABS.length, ['dash', 'Hôm nay', 'home'], ['path', 'Lộ trình', 'map'], ['lab', 'Phát âm', 'ear'], ['review', 'Ôn tập', 'cards'], ['role', 'Luyện nói', 'chat'], ['hub', 'Kho bài', 'grid']);
   NAV.find(n => n.k === 'home').l = 'Hôm nay';
-  (function () { const take = k => NAV.splice(NAV.findIndex(n => n.k === k), 1)[0]; const v = take('vocab'), r = take('role'); v.l = 'Ôn tập'; r.l = 'Luyện nói'; NAV.splice(1, 0, { k: 'path', l: 'Lộ trình', e: '🗺️', c: '#d9f2e3' }, v, r); NAV[4].sep = 'Kho bài (tự luyện thêm)'; })();
+  (function () { const take = k => NAV.splice(NAV.findIndex(n => n.k === k), 1)[0]; const v = take('vocab'), r = take('role'), lb = take('lab'); lb.e = '👄'; v.l = 'Ôn tập'; r.l = 'Luyện nói'; NAV.splice(1, 0, { k: 'path', l: 'Lộ trình', e: '🗺️', c: '#d9f2e3' }, lb, v, r); NAV[5].sep = 'Kho bài (tự luyện thêm)'; })();
 
   function pathClick(act, v, id) {
     const X = UI.ss, Z = X && X.st;
