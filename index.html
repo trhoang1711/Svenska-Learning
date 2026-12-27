@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Svenska Hack — Học tiếng Thụy Điển A1 → C1</title>
+<title>Svenska Hack — Học tiếng Thụy Điển bằng tiếng Việt</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
-<script>window.SVH_GH=1;window.SVH_MB=58</script>
+<script>window.SVH_GH=1;window.SVH_MB=67</script>
 <script>if(location.protocol!=="file:")window.SVH_IDX=fetch("a/index.json")</script>
-<meta name="description" content="Svenska Hack: học tiếng Thụy Điển từ A1 đến C1 bằng tiếng Việt, mẹo hack não, SRS, phát âm sv-SE.">
+<meta name="description" content="Svenska Hack: học tiếng Thụy Điển bằng tiếng Việt, từ bảng chữ cái đến B1.">
 <meta name="theme-color" content="#005293">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -18,7 +18,7 @@
 <style>
 :root{
   --navy:#005293; --navy-d:#003a69; --yellow:#FECC02; --yellow-d:#e0b300;
-  --bg:#F6F4EE; --card:#FFFFFF; --card2:#F1EEE6; --ink:#1B2430; --muted:#667085; --line:#E4E0D5;
+  --bg:#F6F4EE; --card:#FFFFFF; --card2:#F1EEE6; --ink:#1B2430; --muted:#5a6478; --line:#E4E0D5;
   --ok:#1f8a5b; --ok-bg:#e3f4ec; --bad:#c0392b; --bad-bg:#fbe9e6; --warn:#a15c00; --warn-bg:#fff3d6;
   --accent-text:#005293; --shadow:0 1px 2px rgba(20,30,50,.06),0 4px 14px rgba(20,30,50,.06);
   --r-s:#005293; --r-v:#c0392b; --r-o:#1f8a5b; --r-t:#b36a00;
@@ -413,12 +413,16 @@ button:active:not(:disabled){transform:scale(.97);filter:brightness(.96)}
 .txl>span{display:block}
 .txl:hover{background:var(--card2)}
 .txl.on{background:var(--ok-bg)}
-.snds{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.snds button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:6px 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
-.snds b{font-size:1.45rem;line-height:1.1;color:var(--accent-text)}
-.snds span{font-size:.68rem;line-height:1.2;color:var(--muted);text-align:center}
-.snds button.on{border-color:var(--accent-text);box-shadow:inset 0 0 0 1px var(--accent-text)}
-@media (min-width:600px){.snds{grid-template-columns:repeat(7,1fr)}}
+.letters{gap:6px;margin-top:8px}
+.letters button{aspect-ratio:auto;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 1px;color:var(--ink);font-family:inherit;cursor:pointer}
+.letters button b{font-size:1.15rem;line-height:1.1}
+.letters button small{font-size:.62rem;font-weight:600;line-height:1.1;color:var(--muted);text-align:center}
+.letters button.sp b,.letters button.sp small{color:#1b2430}
+.prw{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-top:1px solid var(--line)}
+.prw>div{min-width:0;flex:1}.prw>div>b{font-size:1.12rem}.prw .spk{flex:none}
+[data-theme=dark] .nav .badge-n{color:#1b1210}
+.letters button.sp:nth-of-type(27){grid-column-start:1}
+body:has(#main .prw) .fab,body:has(#main .big-letter) .fab{display:none}
 
 </style>
 </head>
@@ -4368,6 +4372,77 @@ const TRACKS = {
   w: { e: '💼', t: 'Người lớn đi làm', s: '17 tuần, mỗi buổi khoảng 20 phút. Từ con số 0 đến đời sống, công việc, họp và email.', path: PATH, ph: PHASES, pre: '' }
 };
 
+
+/* v16 — LỘ TRÌNH PHÁT ÂM 16 bài: chữ cái trước, rồi nguyên âm, phụ âm khó, cuối cùng là nhịp câu.
+   w: [từ, nghĩa, gần giống]; p: cặp dễ nhầm [a, b, nghĩa a, nghĩa b]; s: câu luyện [câu, nghĩa] */
+const LETTERS = [['A', 'a'], ['B', 'bê'], ['C', 'xê'], ['D', 'đê'], ['E', 'ê'], ['F', 'ép'], ['G', 'ghê'], ['H', 'hô'], ['I', 'i'], ['J', 'yi'], ['K', 'cô'], ['L', 'eo (el)'], ['M', 'em'], ['N', 'en'], ['O', 'u'], ['P', 'pê'], ['Q', 'cuy'], ['R', 'ér'], ['S', 'éx'], ['T', 'tê'], ['U', 'uy chu môi'], ['V', 'vê'], ['W', 'đúp-bel-vê'], ['X', 'éc-x'], ['Y', 'i chu môi'], ['Z', 'xê-ta'], ['Å', 'ô'], ['Ä', 'e mở'], ['Ö', 'ơ chu môi']];
+const PRON_C = [
+  { id: 'abc', l: 'ABC', t: 'Bảng chữ cái', vi: '29 chữ, thêm Å Ä Ö', tip: 'Tiếng Thụy Điển có 29 chữ: 26 chữ như tiếng Anh, cộng Å Ä Ö ở cuối. Dễ nhầm nhất: chữ O đọc là "u", chữ Å đọc là "ô", chữ E đọc là "ê", chữ I đọc là "i".', w: [], ls: 1 },
+  { id: 'dn', l: 'a – aa', t: 'Nguyên âm dài và ngắn', vi: 'glas ≠ glass', tip: 'Sau nguyên âm chỉ có MỘT phụ âm thì kéo dài: glas. Có HAI phụ âm thì đọc ngắn, dứt: glass. Đọc sai độ dài là thành từ khác.', w: [['tak', 'mái nhà', 'tac, kéo dài a'], ['tack', 'cảm ơn', 'tác, ngắn'], ['vit', 'trắng', 'vit, kéo dài i'], ['full', 'đầy', 'phul, ngắn']], p: [['glas', 'glass', 'cái ly', 'cây kem'], ['tak', 'tack', 'mái nhà', 'cảm ơn'], ['väg', 'vägg', 'con đường', 'bức tường'], ['mat', 'matt', 'đồ ăn', 'mệt lả']] },
+  { id: 'aa', l: 'å', t: 'å đọc như "ô"', vi: 'như "ô"', tip: 'Môi chu tròn như đọc "ô" rồi kéo dài. Đừng đọc thành "a". Soi gương: môi phải tròn.', w: [['gå', 'đi', 'gô'], ['båt', 'thuyền', 'bôt'], ['tåg', 'tàu hỏa', 'tôg'], ['måndag', 'thứ Hai', 'môn-đag']], p: [['tå', 'ta', 'ngón chân', 'lấy'], ['kål', 'kal', 'bắp cải', 'trọc'], ['bål', 'bal', 'đống lửa', 'buổi khiêu vũ']], s: [['Vi går till båten.', 'Chúng tôi đi đến chỗ con thuyền.']] },
+  { id: 'ae', l: 'ä', t: 'ä đọc như "e" mở', vi: 'như "e" mở', tip: 'Hạ hàm xuống như đọc "e" trong "em", miệng mở rộng. Đứng trước r thì mở rộng hơn nữa, gần "a".', w: [['äpple', 'quả táo', 'ép-ple'], ['äta', 'ăn', 'e-ta'], ['häst', 'con ngựa', 'héxt'], ['här', 'ở đây', 'he-r, mở rộng']], p: [['äta', 'åta', 'ăn', 'nhận làm (trong "åta sig")'], ['väg', 'våg', 'con đường', 'con sóng'], ['här', 'hår', 'ở đây', 'mái tóc']], s: [['Hästen äter ett äpple.', 'Con ngựa ăn một quả táo.']] },
+  { id: 'oe', l: 'ö', t: 'ö là "ơ" chu môi', vi: '"ơ" chu môi', tip: 'Nói "ơ" rồi giữ nguyên lưỡi, chỉ chu môi tròn lại.', w: [['öra', 'tai', 'ơ-ra'], ['öga', 'con mắt', 'ơ-ga'], ['bröd', 'bánh mì', 'brơđ'], ['höst', 'mùa thu', 'hơxt']], p: [['söt', 'sot', 'ngọt', 'muội than'], ['lön', 'lån', 'tiền lương', 'khoản vay'], ['hör', 'hår', 'nghe', 'mái tóc']], s: [['Jag hör med mina öron.', 'Tôi nghe bằng tai của mình.']] },
+  { id: 'y', l: 'y', t: 'y là "i" chu môi', vi: '"i" chu môi', tip: 'Nói "i", giữ nguyên lưỡi, rồi chu môi ra như huýt sáo. Đừng đọc thành "i" hay "uy" hai tiếng.', w: [['ny', 'mới', 'nuy, một tiếng'], ['fyra', 'bốn', 'phuy-ra'], ['syster', 'chị/em gái', 'xúyx-ter'], ['kyckling', 'thịt gà', 'shúyc-ling']], p: [['ny', 'ni', 'mới', 'các bạn'], ['by', 'bi', 'ngôi làng', 'con ong'], ['byta', 'bita', 'đổi', 'cắn'], ['fyra', 'fira', 'bốn', 'ăn mừng']], s: [['Min syster har fyra nya böcker.', 'Chị tôi có bốn quyển sách mới.']] },
+  { id: 'u', l: 'u', t: 'u nằm giữa "ư" và "uy"', vi: 'giữa "ư" và "uy"', tip: 'Môi chu nhỏ, lưỡi đẩy ra trước. Không phải "u" tiếng Việt. So với y: môi u khép nhỏ hơn.', w: [['hus', 'ngôi nhà', 'huyx'], ['du', 'bạn', 'đuy'], ['ute', 'ngoài trời', 'uy-te'], ['gul', 'vàng', 'guyl']], p: [['hus', 'hos', 'ngôi nhà', 'ở chỗ (ai)'], ['mur', 'mor', 'bức tường', 'mẹ'], ['bud', 'bod', 'thông điệp', 'cái lán']], s: [['Ditt hus är gult.', 'Nhà của bạn màu vàng.']] },
+  { id: 'o', l: 'o', t: 'o thường đọc là "u"', vi: 'thường là "u"', tip: 'o dài hay đọc như "u" tiếng Việt: bok = "buc". o ngắn trước hai phụ âm hay đọc như "o" ngắn: klocka = "clóc-ka".', w: [['bok', 'quyển sách', 'buc'], ['skola', 'trường học', 'xcu-la'], ['sol', 'mặt trời', 'xul'], ['klocka', 'đồng hồ', 'clóc-ka']], p: [['stor', 'står', 'to', 'đứng'], ['mor', 'mår', 'mẹ', 'cảm thấy (hur mår du)'], ['bor', 'bår', 'sống, ở', 'cái cáng']], s: [['Boken ligger i skolan.', 'Quyển sách ở trường.']] },
+  { id: 'kg', l: 'k g', t: 'k và g lúc cứng, lúc mềm', vi: 'cứng hay mềm?', tip: 'Trước a, o, u, å thì cứng như "c", "g": katt, gata. Trước e, i, y, ä, ö thì mềm: k thành "sh" mỏng (köpa), g thành "y" (göra).', w: [['katt', 'con mèo', 'cát'], ['köpa', 'mua', 'shơ-pa'], ['gata', 'con đường', 'ga-ta'], ['göra', 'làm', 'yơ-ra'], ['kyrka', 'nhà thờ', 'shúyr-ka'], ['gäst', 'khách', 'yéxt']], p: [['göra', 'köra', 'làm', 'lái xe'], ['gäst', 'häst', 'khách', 'con ngựa'], ['kind', 'vind', 'cái má', 'gió']], s: [['Katten är på gatan.', 'Con mèo ở ngoài đường.'], ['Vad ska vi göra?', 'Chúng ta sẽ làm gì?']] },
+  { id: 'tj', l: 'tj', t: 'tj là "sh" mỏng, môi bẹt', vi: '"sh" mỏng', tip: 'Miệng như đang cười, đầu lưỡi thấp, thổi hơi mỏng giữa lưỡi và vòm. Viết là tj, kj, hoặc k mềm.', w: [['tjugo', 'hai mươi', 'shuy-gu'], ['tjej', 'cô gái', 'shây'], ['tjock', 'dày, béo', 'shóc'], ['kjol', 'váy', 'shul']], p: [['kär', 'skär', 'đang yêu', 'hồng nhạt'], ['tjock', 'chock', 'dày', 'cú sốc'], ['tjock', 'stock', 'dày', 'khúc gỗ']], s: [['Tjejen har tjugo kjolar.', 'Cô gái có hai mươi cái váy.']] },
+  { id: 'sj', l: 'sj', t: 'sj là hơi gió ở họng', vi: 'gió ở họng', tip: 'Âm khó nhất. Chu môi nhẹ, lưỡi lùi về sau, thổi như đang hà hơi lên kính. Gần "h" và "kh" hơn là "s". Viết là sj, skj, stj, hoặc sk trước e, i, y, ä, ö.', w: [['sju', 'bảy', 'khuy, nhẹ'], ['sjö', 'cái hồ', 'khơ, nhẹ'], ['sjuk', 'ốm', 'khuyc, nhẹ'], ['skina', 'chiếu sáng', 'khi-na, nhẹ'], ['stjärna', 'ngôi sao', 'khe-na, nhẹ']], p: [['sjö', 'kö', 'cái hồ', 'hàng người'], ['sjuk', 'mjuk', 'ốm', 'mềm'], ['skär', 'kär', 'hồng nhạt', 'đang yêu']], s: [['Sju sjuka barn.', 'Bảy đứa trẻ bị ốm.'], ['Stjärnan skiner över sjön.', 'Ngôi sao tỏa sáng trên mặt hồ.']] },
+  { id: 'r', l: 'rs rt', t: 'r dính với s, t, d, n', vi: 'rs thành "sh"', tip: 'Khi r đứng trước s, t, d, n thì r gần như biến mất, lưỡi cong lên. rs nghe như "sh": mars = "mash". Hai từ liền nhau cũng vậy: "är sjuk", "för sent".', w: [['mars', 'tháng Ba', 'mash'], ['torsdag', 'thứ Năm', 'túsh-đag'], ['kort', 'ngắn; tấm thẻ', 'cót, cong lưỡi'], ['bord', 'cái bàn', 'buđ, cong lưỡi'], ['barn', 'trẻ con', 'ban, cong lưỡi']], p: [['bord', 'bod', 'cái bàn', 'cái lán'], ['bort', 'bott', 'đi khỏi', 'đã ở'], ['värst', 'väst', 'tệ nhất', 'phía tây']], s: [['Barnen kommer på torsdag.', 'Bọn trẻ đến vào thứ Năm.']] },
+  { id: 'hj', l: 'hj lj', t: 'hj, lj, dj, gj đều là "y"', vi: 'chữ đầu câm', tip: 'Bốn cặp này đều đọc như "y" trong "yêu". Chữ h, l, d, g đứng trước j là chữ câm.', w: [['hjälpa', 'giúp', 'yél-pa'], ['hjärta', 'trái tim', 'yé-ta'], ['ljus', 'ánh sáng', 'yuyx'], ['djur', 'động vật', 'yuyr'], ['hjul', 'bánh xe', 'yuyl']], s: [['Kan du hjälpa djuret?', 'Bạn giúp con vật được không?']] },
+  { id: 'ng', l: 'ng gn', t: 'ng và gn', vi: 'như "ng" tiếng Việt', tip: 'ng đọc như "ng" tiếng Việt, không thêm "g" sau: finger = "phíng-er". gn sau nguyên âm đọc là "ng" + "n": regn = "réng-n".', w: [['finger', 'ngón tay', 'phíng-er'], ['pengar', 'tiền', 'péng-ar'], ['många', 'nhiều', 'móng-a'], ['regn', 'mưa', 'réng-n'], ['vagn', 'toa tàu', 'váng-n']], p: [['kung', 'kund', 'vua', 'khách hàng'], ['sång', 'sand', 'bài hát', 'cát']], s: [['Kungen har många pengar.', 'Nhà vua có nhiều tiền.']] },
+  { id: 'slut', l: '-t -d -k', t: 'Đừng nuốt phụ âm cuối', vi: 'bật rõ âm cuối', tip: 'Tiếng Việt khép âm cuối lại, tiếng Thụy Điển thì bật ra. Có hai ba phụ âm liền nhau cũng đọc đủ: mjölk, fisk, hund.', w: [['tack', 'cảm ơn', 'tác, bật k'], ['fisk', 'cá', 'phixk'], ['mjölk', 'sữa', 'myơlk'], ['hund', 'con chó', 'hưnđ'], ['hjälpt', 'đã giúp', 'yélpt']], p: [['hand', 'han', 'bàn tay', 'anh ấy'], ['bild', 'bil', 'bức ảnh', 'xe hơi'], ['ost', 'os', 'phô mai', 'mùi khét']], s: [['Hunden dricker mjölk.', 'Con chó uống sữa.']] },
+  { id: 'rytm', l: '♪', t: 'Nhịp câu và cách nói thật', vi: 'nói liền như người bản xứ', tip: 'Chỉ nhấn từ quan trọng, từ nhỏ đọc lướt. Người Thụy Điển nói: jag = "ya", det = "đê", är = "e", och = "ô", mig = "mây", de/dem = "đom". Giọng mẫu trong app đọc rõ từng chữ; phần trong ngoặc là cách nói lướt ngoài đời.', w: [], s: [['Hur är det?', 'Bạn thế nào? (nói lướt: "huyr e đê")'], ['Jag är hungrig.', 'Tôi đói. (nói lướt: "ya e húng-ri")'], ['Vad är det?', 'Đó là gì? (nói lướt: "va e đê")'], ['Kom och ät!', 'Đến ăn đi! (nói lướt: "cóm ô et")'], ['Kan du hjälpa mig?', 'Bạn giúp tôi được không? (mig đọc "mây")'], ['De kommer i morgon.', 'Ngày mai họ đến. (de đọc "đom")']] }
+];
+
+/* tin tức & mạng: dùng cho lộ trình 13–17 tuổi, thay hội thoại công sở */
+addT('v_media', 'B1', '📱', 'Tin tức & mạng xã hội', 'Källkritik (kiểm tra nguồn tin) được dạy trong trường: Vem? När? Varför? là ba câu hỏi đầu tiên.');
+addV7('v_media', 'B1', `
+källa|en|källan, källor|nguồn (tin)|Vilken källa har du?|Bạn lấy từ nguồn nào?
+rykte|ett|ryktet, rykten|tin đồn|Det är bara ett rykte.|Đó chỉ là tin đồn.
+sann|||thật, đúng|Är historien sann?|Câu chuyện có thật không?
+falsk|||giả|Bilden var falsk.|Bức ảnh là giả.
+dela|||chia sẻ|Dela inte bilden!|Đừng chia sẻ bức ảnh!
+nätet|||mạng (dạng xác định của nät)|Jag läste det på nätet.|Tôi đọc điều đó trên mạng.
+konto|ett|kontot, konton|tài khoản|Hon har ett eget konto.|Cô ấy có tài khoản riêng.
+följa|||theo dõi, đi theo|Många följer honom.|Nhiều người theo dõi anh ấy.
+kommentar|en|kommentaren, kommentarer|bình luận|Jag fick en snäll kommentar.|Tôi nhận được một bình luận tử tế.
+reklam|en|reklamen|quảng cáo|Det är bara reklam.|Đó chỉ là quảng cáo.
+kontrollera|||kiểm tra|Kontrollera alltid källan.|Luôn kiểm tra nguồn tin.
+anmäla|||báo cáo, tố cáo|Du kan anmäla kommentaren.|Bạn có thể báo cáo bình luận đó.
+`);
+addPhon(`
+källa=shél-la
+rykte=rúyc-te
+sann=xan
+falsk=phalxk
+dela=đê-la
+nätet=nê-tet
+konto=cón-tu
+följa=phớl-ya
+kommentar=com-men-tar
+reklam=re-klam
+kontrollera=con-tro-lê-ra
+anmäla=án-me-la
+orm=urm
+`);
+(function () {
+  const w0 = (tp, sv) => WORDS.find(w => w.topic === tp && w.sv === sv);
+  WORDS.forEach(w => { if (w.topic === 'v_media' && !w.phonetic_vi) w.phonetic_vi = PHON7[w.sv]; if (w.topic === 'v_animal' && w.sv === 'orm') w.phonetic_vi = 'urm'; });
+  /* câu ví dụ trung tính, hợp cả người lớn lẫn trẻ em */
+  const X = { 'v_qw:hon': ['Hon är min vän.', 'Cô ấy là bạn tôi.'], 'v_num:tre': ['Jag har tre böcker.', 'Tôi có ba quyển sách.'], 'v_qw:när': ['När börjar lektionen?', 'Khi nào tiết học bắt đầu?'], 'v_food:kaka': ['Vi äter kaka efter middagen.', 'Chúng tôi ăn bánh sau bữa tối.'], 'v_verbs:vilja': ['Jag vill ha glass.', 'Tôi muốn ăn kem.'], 'v_qw:eller': ['Te eller juice?', 'Trà hay nước ép?'], 'v_house:dator': ['Jag spelar på datorn.', 'Tôi chơi trên máy tính.'], 'v_time:vecka': ['En vecka har sju dagar.', 'Một tuần có bảy ngày.'], 'v_time:i går': ['Jag spelade fotboll i går.', 'Hôm qua tôi đá bóng.'], 'v_time:sedan': ['Först äter vi, sedan leker vi.', 'Chúng tôi ăn trước, sau đó chơi.'], 'v_time:morgon': ['Jag äter frukost på morgonen.', 'Tôi ăn sáng vào buổi sáng.'], 'transit:tunnelbana': ['Vi tar tunnelbanan till stan.', 'Chúng tôi đi tàu điện ngầm vào phố.'], 'v_verbs:gå': ['Jag går till skolan.', 'Tôi đi bộ đến trường.'], 'v_adj:varm': ['Min tröja är varm.', 'Áo len của tôi ấm.'], 'v_verbs:svara': ['Kan du svara på frågan?', 'Bạn trả lời câu hỏi được không?'], 'v_adj:tråkig': ['Filmen var tråkig.', 'Bộ phim chán.'], 'v_time:alltid': ['Hon är alltid glad.', 'Cô ấy lúc nào cũng vui.'], 'v_feel:nervös': ['Jag är nervös inför provet.', 'Tôi hồi hộp trước bài kiểm tra.'], 'daily:lagom': ['Vattnet är lagom varmt.', 'Nước ấm vừa phải.'], 'debate:beslut': ['Det var ett svårt beslut.', 'Đó là một quyết định khó.'], 'v_qw:utan': ['Vatten utan is, tack.', 'Nước không đá, cảm ơn.'] };
+  Object.keys(X).forEach(k => { const i = k.indexOf(':'); const w = w0(k.slice(0, i), k.slice(i + 1)); if (!w) throw new Error('thiếu ' + k); w.example_sv = X[k][0]; w.example_vi = X[k][1]; });
+  const T = id => TOPICS.find(t => t.id === id); const rep = (d, a, b, vi) => { const l = d.find(x => x[1] === a); if (!l) throw new Error('không thấy ' + a); l[1] = b; if (vi) l[2] = vi; };
+  rep(T('v_food').dialog, 'Ett glas vatten och en kopp kaffe.', 'Ett glas juice, tack.', 'Một ly nước ép, cảm ơn.');
+  rep(T('v_feel').dialog, 'Jag har ett viktigt möte i morgon.', 'Jag har ett viktigt prov i morgon.', 'Ngày mai tôi có một bài kiểm tra quan trọng.');
+  rep(T('health').dialog2, 'Behöver jag stanna hemma från jobbet?', 'Behöver jag stanna hemma?', 'Tôi có cần ở nhà không?');
+  rep(T('idiom').dialog2, 'Hur gick det på mötet?', 'Hur gick det på redovisningen?', 'Buổi thuyết trình thế nào?'); T('idiom').d2title = 'Buổi thuyết trình không như ý & thành ngữ';
+  T('v_work').d2title = 'Chia việc trong nhóm'; T('v_work').dialog2 = [['Amir', 'Ska vi dela upp arbetet?', 'Mình chia việc nhé?'], ['Elsa', 'Ja, vem vill göra vad?', 'Ừ, ai muốn làm gì?'], ['Amir', 'Jag kan skriva texten.', 'Mình viết phần chữ.'], ['Elsa', 'Då gör jag bilderna. När ska det vara klart?', 'Vậy mình làm phần hình. Khi nào phải xong?'], ['Amir', 'På torsdag. Vi har bara tre dagar.', 'Thứ Năm. Mình chỉ có ba ngày.'], ['Elsa', 'Vi hinner om vi börjar i dag.', 'Kịp nếu mình bắt đầu hôm nay.'], ['Amir', 'Kan du läsa min text sedan?', 'Sau đó bạn đọc bài của mình được không?'], ['Elsa', 'Självklart. Fyra ögon ser mer än två.', 'Dĩ nhiên. Bốn mắt nhìn tốt hơn hai.']];
+  T('v_media').dialog = [['Nour', 'Har du sett bilden som alla delar?', 'Bạn thấy bức ảnh mọi người đang chia sẻ chưa?'], ['Amir', 'Ja, men jag tror inte att den är sann.', 'Rồi, nhưng mình không nghĩ nó là thật.'], ['Nour', 'Varför inte? Den har ju tusentals kommentarer.', 'Sao không? Nó có hàng nghìn bình luận mà.'], ['Amir', 'Det betyder ingenting. Vem lade ut den först?', 'Điều đó chẳng nói lên gì. Ai đăng nó đầu tiên?'], ['Nour', 'Ingen aning. Det står inget namn.', 'Không biết. Không ghi tên ai cả.'], ['Amir', 'Precis. Då saknas källan.', 'Đúng vậy. Thế là thiếu nguồn.'], ['Nour', 'Så vad ska vi göra?', 'Vậy mình nên làm gì?'], ['Amir', 'Vi kontrollerar en annan tidning innan vi delar den.', 'Mình kiểm tra một tờ báo khác trước khi chia sẻ.'], ['Nour', 'Bra idé. Jag vill inte sprida ett rykte.', 'Ý hay. Mình không muốn lan truyền tin đồn.']];
+  T('v_media').d2title = 'Bình luận ác ý, phải làm sao?'; T('v_media').dialog2 = [['Elsa', 'Titta vad någon skrev på mitt konto.', 'Xem ai đó viết gì trên tài khoản của mình này.'], ['Nour', 'Oj, vad elakt! Känner du personen?', 'Ôi, ác quá! Bạn có quen người đó không?'], ['Elsa', 'Nej, det är ett falskt konto.', 'Không, đó là tài khoản giả.'], ['Nour', 'Svara inte. Ta en skärmbild i stället.', 'Đừng trả lời. Chụp màn hình lại đi.'], ['Elsa', 'Och sen då?', 'Rồi sao nữa?'], ['Nour', 'Sen anmäler du kommentaren och blockerar kontot.', 'Sau đó bạn báo cáo bình luận và chặn tài khoản đó.'], ['Elsa', 'Tycker du att jag ska berätta för någon?', 'Bạn nghĩ mình có nên kể với ai không?'], ['Nour', 'Ja, prata med en vuxen som du litar på.', 'Có, hãy nói với một người lớn mà bạn tin.'], ['Elsa', 'Okej. Tack för att du finns.', 'Được. Cảm ơn vì có bạn.']];
+  const P = PATH_T; P[1].d = [['v_school', 2], ['v_work', 2]]; P[9].d = [['v_media', 1], ['v_media', 2]]; P[9].w = ['@v_media', 'v_opinion:artikel,samhälle', 'daily:nyhet,lagom,jobb', 'debate:beslut,utmaning', 'work:möte,förbättra', 'v_work:arbete,yrke,projekt,rapport,plan'];
+})();
+
 </script>
 <script>
 /* ===========================================================
@@ -4399,7 +4474,7 @@ const TRACKS = {
   };
   const newState = () => ({ v: 1, xp: 0, streak: 0, lastDay: '', days: {}, theme: 'auto', showVi: true, dir: 'auto',
     cards: {}, v2: {}, dict: {}, role: {}, qcSeen: [], packs: [], init: false, spoken: false, mpBest: 0, placement: null,
-    name: 'Học viên', goalMin: 15, secs: {}, jr: { date: '', c: {} }, typed: 0, gram: {}, bk: '', pqBest: 0, cloze: false, rl: {}, tests: {}, path: { done: {}, from: 0, wk: {}, tr: '', fr: {} }, wr: {}, ss: null, ts: 0, ep: 0 });
+    name: 'Học viên', goalMin: 15, secs: {}, jr: { date: '', c: {} }, typed: 0, gram: {}, bk: '', pqBest: 0, cloze: false, rl: {}, tests: {}, path: { done: {}, from: 0, wk: {}, tr: '', fr: {} }, wr: {}, pr: {}, ss: null, ts: 0, ep: 0 });
   let S = newState();
   function sanitizeState(o) {
     const n = newState();
@@ -4422,6 +4497,7 @@ const TRACKS = {
       n.path.tr = /^[ktw]$/.test(o.path.tr || '') ? o.path.tr : (Object.keys(n.path.done).length || n.path.from || o.ss ? 'w' : ''); const pf = o.path.fr || {}; ['k', 't', 'w'].forEach(k => { if (k in pf) n.path.fr[k] = clamp(Math.round(num(pf[k], 0)), 0, 200); });
     }
     if (o.wr && typeof o.wr === 'object') Object.keys(o.wr).forEach(k => { if (/^t\d{1,2}$/.test(k)) n.wr[k] = str(o.wr[k] || '', 2000); });
+    if (o.pr && typeof o.pr === 'object') PRON_C.forEach(x => { if (x.id in o.pr) n.pr[x.id] = clamp(Math.round(num(o.pr[x.id], 0)), 0, 100); });
     if (o.ss && /^[kt]?\d{1,2}-[1-6]$/.test(o.ss.id || '')) n.ss = { id: o.ss.id, i: clamp(Math.round(num(o.ss.i, 0)), 0, 9), sk: clamp(Math.round(num(o.ss.sk, 0)), 0, 9) };
     if (o.rl && typeof o.rl === 'object') Object.keys(o.rl).slice(-120).forEach(k => { const a = o.rl[k]; if (/^\d{4}-\d{2}-\d{2}$/.test(k) && Array.isArray(a)) n.rl[k] = [clamp(Math.round(num(a[0], 0)), 0, 99999), clamp(Math.round(num(a[1], 0)), 0, 99999)]; });
     if (o.tests && typeof o.tests === 'object') ['A1', 'A2', 'B1'].forEach(k => { if (k in o.tests) n.tests[k] = clamp(Math.round(num(o.tests[k], 0)), 0, 100); });
@@ -4679,7 +4755,7 @@ const TRACKS = {
     sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'
   };
   const ic = (n, extra) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ${extra || ''} aria-hidden="true">${ICONS[n]}</svg>`;
-  const seg = (opts, cur, act) => `<div class="seg" role="tablist">${opts.map(o => `<button class="${o[0] === cur ? 'on' : ''}" data-act="${act}" data-v="${esc(o[0])}">${esc(o[1])}</button>`).join('')}</div>`;
+  const seg = (opts, cur, act) => `<div class="seg" role="group">${opts.map(o => `<button class="${o[0] === cur ? 'on' : ''}" aria-pressed="${o[0] === cur}" data-act="${act}" data-v="${esc(o[0])}">${esc(o[1])}</button>`).join('')}</div>`;
   const chips = (opts, cur, act) => `<div class="chips">${opts.map(o => `<button class="chip ${o[0] === cur ? 'on' : ''}" data-act="${act}" data-v="${esc(o[0])}">${esc(o[1])}</button>`).join('')}</div>`;
   const artBadge = a => a ? `<span class="badge b-${a}">${a}</span>` : '';
   const lvBadge = l => `<span class="badge b-lv">${esc(l)}</span>`;
@@ -4792,7 +4868,7 @@ const TRACKS = {
         <h3 style="margin:4px 2px">🔤 Từ vựng của bài</h3>${words.map(c => wordCardHTML(c)).join('')}
         ${exs.length ? `<section class="card"><h3>⚡ Bài tập phản xạ: xếp ô V2</h3><div class="row" style="margin-top:8px">${exs.map(e => `<button class="btn sm" data-act="v2-open" data-v="${e.id}">${S.v2[e.id] ? '✓ ' : ''}${esc(e.vi.length > 30 ? e.vi.slice(0, 28) + '…' : e.vi)}</button>`).join('')}</div></section>` : ''}`;
     } else {
-      const ts = TOPICS.filter(t => t.stage === st.id);
+      const ts = TOPICS.filter(t => t.stage === st.id && okTopic(t));
       h += `<div class="note"><b>${esc(st.label)} — ${esc(st.title)}.</b> ${esc(st.desc)}</div>
         ${ts.map(t => { const ws = deck().filter(c => c.topic === t.id && c.src === 'word'); const p = progressOf(ws.map(x => x.id));
           return `<button class="card topic" data-act="les-topic" data-v="${t.id}"><span class="ic">${t.icon}</span><span class="grow"><b>${esc(t.title)}</b><span class="small muted" style="display:block">${ws.length} từ/cụm · ${p}% đã thuộc</span><span class="bar" style="display:block;margin-top:6px"><i style="width:${p}%"></i></span></span></button>`; }).join('')}
@@ -4908,35 +4984,47 @@ const TRACKS = {
     const lcs = dp[n][m]; const acc = Math.round(100 * lcs / Math.max(n, m, 1));
     return { ta, ub, acc };
   }
-  /* mỗi âm một màn hình: gộp mô tả khẩu hình, từ mẫu và cặp dễ nhầm */
-  let _snd = null;
-  function sndList() {
-    if (_snd) return _snd; const W = sv => { const w = WORDS.find(x => x.sv === sv); return [sv, w.meaning_vi, w.phonetic_vi]; };
-    const D = id => SOUNDS.find(x => x.id === id), P = id => PRON_VN.find(x => x.id === id);
-    const mk = (id, l, vi, d, p, ws, how) => ({ id, l, vi, t: d ? d.title : p.title, tip: how || (d ? d.tip : p.how), near: d ? d.viet : '', words: ws ? ws.map(W) : d.words, pairs: p ? p.pairs : [] });
-    const sj = P('sj').pairs; const pick = n => ({ pairs: sj.filter(x => n.includes(x[0])) });
-    _snd = [mk('aa', 'å', 'như "ô"', D('aa'), P('å')), mk('ae', 'ä', 'như "e" mở', D('ae'), null), mk('oe', 'ö', '"ơ" chu môi', D('oe'), P('ö')), mk('y', 'y', '"i" chu môi', null, P('y'), ['ny', 'fyra', 'syster', 'kyckling']), mk('u', 'u', 'giữa "ư" và "uy"', null, P('u'), ['hus', 'du', 'ute', 'gul']), mk('sj', 'sj', 'gió ở họng', D('sj'), pick(['sjö'])), mk('tj', 'tj', '"xi" nhẹ', D('tj'), pick(['kär', 'tjock']))];
-    return _snd;
+  /* lộ trình phát âm: 16 bài, bài 1 là bảng chữ cái */
+  const PR_OK = 60; const prDone = x => (S.pr[x.id] || 0) >= PR_OK; const prCur = () => PRON_C.find(x => !prDone(x)) || null; const prN = () => PRON_C.filter(prDone).length;
+  const prLes = () => PRON_C.find(x => x.id === UI.lab.les) || null;
+  const abcGrid = () => `<div class="letters">${LETTERS.map(l => `<button class="${'ÅÄÖ'.includes(l[0]) ? 'sp' : ''}" data-say="${l[0]}" data-rate="0.9" aria-label="Chữ ${l[0]}, đọc gần giống ${esc(l[1])}"><b lang="sv">${l[0]}</b><small>${esc(l[1])}</small></button>`).join('')}</div>`;
+  const recList = () => { const x = (UI.lab.sec || 'am') === 'am' && prLes(); return x ? [...new Set([].concat(x.w.map(w => w[0]), ...(x.p || []).map(q => [q[0], q[1]]), (x.s || []).map(q => q[0])))] : REC_TARGETS; };
+  function prQuizBuild(x) { /* 6 câu nghe rồi chọn: ưu tiên cặp dễ nhầm, thiếu thì dùng từ và câu của bài */
+    const q = [];
+    if (x.ls) { const G = [['E', 'I', 'Ä'], ['O', 'Å', 'U'], ['Y', 'U', 'Ö'], ['G', 'J', 'K'], ['Å', 'O', 'A'], ['Ä', 'E', 'A'], ['K', 'Q', 'H'], ['Ö', 'Ä', 'E']]; shuffle(G).slice(0, 6).forEach(g => q.push({ a: g[0], o: shuffle(g) })); return { x: x.id, q, i: 0, ans: null, right: 0 }; }
+    const pr = shuffle(x.p || []); for (let k = 0; pr.length && k < (x.w.length ? 4 : 6); k++) { const p = pr[k % pr.length]; q.push({ a: p[k % 2 ? 1 : 0], o: shuffle([p[0], p[1]]) }); }
+    const pool = x.w.length ? x.w.map(w => w[0]) : x.s.map(w => w[0]); const more = shuffle(pool); let k = 0; while (q.length < 6) { const a = more[k++ % more.length]; q.push({ a, o: shuffle([a].concat(shuffle(pool.filter(z => z !== a)).slice(0, 2))) }); }
+    return { x: x.id, q: shuffle(q), i: 0, ans: null, right: 0 };
   }
-  const sndCur = () => sndList().find(x => x.id === UI.lab.snd) || sndList()[0];
-  const recList = () => (UI.lab.sec || 'am') === 'am' ? [...new Set(sndCur().words.map(w => w[0]).concat(...sndCur().pairs.map(p => [p[0], p[1]])))] : REC_TARGETS;
-  const sndTiles = cur => `<div class="snds">${sndList().map(x => `<button class="${cur === x.id ? 'on' : ''}" data-act="lab-snd" data-v="${x.id}" aria-label="Luyện âm ${x.l}"><b lang="sv">${x.l}</b><span>${esc(x.vi)}</span></button>`).join('')}</div>`;
-  function viewSound() {
-    const L = sndList(), x = sndCur(), i = L.indexOf(x); const bar = pnBar('snd', i, L.length, true, ['← Âm trước', 'Âm sau →']);
-    return `${sndTiles(x.id)}<section class="card">${bar}<div class="row" style="align-items:flex-start;flex-wrap:nowrap"><div class="big-letter" lang="sv">${x.l}</div><div class="grow"><h3>${esc(x.t)}</h3>${x.near ? `<div class="small"><b>Gần giống:</b> ${esc(x.near)}</div>` : ''}</div></div>
-      <div class="hack">👄 <b>Khẩu hình:</b> ${esc(x.tip)}</div><b>1. Nghe rồi nói theo, mỗi từ hai lần</b>
-      ${x.words.map(w => `<div class="row between" style="padding:7px 0;border-top:1px solid var(--line)"><div><b style="font-size:1.12rem" lang="sv">${esc(w[0])}</b> <span class="muted small">${esc(w[1])} · gần giống: ${esc(w[2])}</span></div>${spk(w[0])}</div>`).join('')}
-      ${x.pairs.length ? `<div style="margin-top:12px"><b>2. Hai từ này khác nhau ở đâu?</b></div>${x.pairs.map(p => `<div class="pv">${[0, 1].map(k => `<button class="choice" data-say="${esc(p[k])}" data-rate="0.75" style="text-align:center"><b style="font-size:1.2rem" lang="sv">${esc(p[k])}</b> 🔊<span class="vi">${esc(p[k + 2])}</span></button>`).join('')}</div>`).join('')}` : ''}</section>
-      ${recCard(x.pairs.length ? '3. Thu âm, so với giọng mẫu' : '2. Thu âm, so với giọng mẫu')}`;
+  function prQuizView(x) {
+    const Q = UI.lab.pz && UI.lab.pz.x === x.id ? UI.lab.pz : null; const best = S.pr[x.id];
+    if (!Q) return `<section class="card" id="pr-quiz"><h3>🎧 Kiểm tra tai: 6 câu</h3><p class="small muted" style="margin:4px 0 8px">${best != null ? 'Lần tốt nhất: ' + best + '%. ' : ''}Đúng từ 4 câu là xong bài.</p><button class="btn accent block" data-act="pz-go">Bắt đầu</button></section>`;
+    if (Q.i >= Q.q.length) { const pct = Math.round(100 * Q.right / Q.q.length); const nx = prCur(); return `<section class="card" id="pr-quiz"><div class="fb ${pct >= PR_OK ? 'ok' : 'no'}" style="margin:0"><b>${Q.right}/${Q.q.length} câu đúng.</b> ${pct >= PR_OK ? 'Xong bài này.' : 'Nghe lại các cặp ở trên bằng 🐢 rồi thử lần nữa.'}</div><div class="row" style="margin-top:10px"><button class="btn" data-act="pz-go">Làm lại</button>${pct >= PR_OK && nx ? `<button class="btn accent grow" data-act="pr-open" data-v="${nx.id}">Bài tiếp: ${esc(nx.t)} →</button>` : ''}${pct >= PR_OK && !nx ? '<button class="btn accent grow" data-act="pr-open" data-v="">Xong cả 16 bài 🏆</button>' : ''}</div></section>`; }
+    const q = Q.q[Q.i], an = Q.ans != null;
+    return `<section class="card" id="pr-quiz"><div class="row between small muted"><span>Câu ${Q.i + 1}/${Q.q.length}</span><span>Đúng ${Q.right}</span></div><div style="text-align:center;margin:10px 0">${spk(q.a, true)}</div><div class="stack" style="--g:8px">${q.o.map((o, k) => `<button class="choice" lang="sv" style="text-align:center;${an && o === q.a ? 'border-color:var(--ok);background:var(--ok-bg)' : an && k === Q.ans ? 'border-color:var(--bad);background:var(--bad-bg)' : ''}" data-act="pz-ans" data-v="${k}" ${an ? 'disabled' : ''}><b>${esc(o)}</b></button>`).join('')}</div>${an ? `<button class="btn primary block" style="margin-top:10px" data-act="pz-next">${Q.i + 1 >= Q.q.length ? 'Xem kết quả' : 'Câu tiếp →'}</button>` : ''}</section>`;
+  }
+  function viewPrPath() {
+    const c = prCur(); const n = prN();
+    return `<section class="card"><div class="row between"><h3>🔤 Bảng chữ cái</h3><span class="small muted">Chạm để nghe</span></div>${abcGrid()}</section>
+      <section class="card"><div class="row between"><h3>Lộ trình phát âm</h3><span class="small muted">${n}/${PRON_C.length} bài</span></div><div class="bar" style="margin:8px 0"><i style="width:${Math.round(100 * n / PRON_C.length)}%"></i></div><p class="small muted" style="margin:0 0 6px">Đi từ trên xuống, mỗi ngày một bài khoảng 5 phút, học kèm buổi chính.</p>
+      ${PRON_C.map((x, i) => `<button class="psess ${prDone(x) ? 'on' : ''} ${c === x ? 'cur' : ''}" data-act="pr-open" data-v="${x.id}"><i>${prDone(x) ? '✓' : i + 1}</i><span class="grow"><b>${esc(x.t)}</b><span class="small muted" style="display:block">${esc(x.vi)}</span></span><span class="tiny muted" style="white-space:nowrap">${c === x ? '<b style="color:var(--accent-text)">Học →</b>' : S.pr[x.id] != null ? S.pr[x.id] + '%' : ''}</span></button>`).join('')}</section>`;
+  }
+  function viewPrLes(x) {
+    const i = PRON_C.indexOf(x); const bar = pnBar('pr', i, PRON_C.length, false, PN_BAI); let k = 0; const no = () => ++k + '. ';
+    return `<button class="btn sm ghost" data-act="pr-open" data-v="" style="align-self:flex-start">← Lộ trình phát âm</button><section class="card">${bar}<div class="row" style="align-items:center;flex-wrap:nowrap"><div class="big-letter" lang="sv" style="${x.l.length > 3 ? 'font-size:1.7rem' : ''}">${esc(x.l)}</div><h2 class="grow" style="margin:0">${esc(x.t)}</h2></div><div class="hack">👄 ${esc(x.tip)}</div>
+      ${x.ls ? `<b>${no()}Chạm từng chữ, nghe rồi nói theo</b>${abcGrid()}` : ''}
+      ${x.w.length ? `<b>${no()}Nghe rồi nói theo, mỗi từ hai lần</b>${x.w.map(w => `<div class="prw"><div><b lang="sv">${esc(w[0])}</b> <span class="muted small">${esc(w[1])}</span><span class="small muted" style="display:block">gần giống: ${esc(w[2])}</span></div>${spk(w[0])}</div>`).join('')}` : ''}
+      ${x.p ? `<div style="margin-top:12px"><b>${no()}Hai từ này khác nhau ở đâu?</b></div>${x.p.map(p => `<div class="pv">${[0, 1].map(j => `<button class="choice" data-say="${esc(p[j])}" data-rate="0.75" style="text-align:center"><b style="font-size:1.2rem" lang="sv">${esc(p[j])}</b> 🔊<span class="vi">${esc(p[j + 2])}</span></button>`).join('')}</div>`).join('')}` : ''}
+      ${x.s ? `<div style="margin-top:12px"><b>${no()}Đưa vào câu</b></div>${x.s.map(q => `<div class="prw"><div><b lang="sv">${esc(q[0])}</b><span class="small muted" style="display:block">${esc(q[1])}</span></div>${spk(q[0])}</div>`).join('')}` : ''}</section>
+      ${x.ls ? '' : recCard(no() + 'Thu âm, so với giọng mẫu')}${prQuizView(x)}`;
   }
   function viewLab() {
     const D = UI.lab; const sec = D.sec || 'am';
-    let h = `<div class="stack"><h1 style="font-size:1.4rem;margin:2px 2px 0">👄 Phát âm</h1>${chips([['am', 'Từng âm'], ['tai', 'Thử tai'], ['noi', 'Thu âm câu'], ['go', 'Nghe & gõ'], ['abc', 'Chữ cái & lỗi hay gặp']], sec, 'lab-sec')}`;
-    if (sec === 'am') return h + viewSound() + '</div>';
+    let h = `<div class="stack"><h1 style="font-size:1.4rem;margin:2px 2px 0">👄 Phát âm</h1>${chips([['am', 'Lộ trình'], ['tai', 'Thử tai'], ['noi', 'Thu âm câu'], ['go', 'Nghe & gõ'], ['abc', 'Lỗi hay gặp']], sec, 'lab-sec')}`;
+    if (sec === 'am') return h + (prLes() ? viewPrLes(prLes()) : viewPrPath()) + '</div>';
     if (sec === 'tai') return h + pronQuiz() + labPairs() + '</div>';
     if (sec === 'noi') return h + recCard('🎙️ Thu âm & so giọng') + `<section class="card"><h3>🌀 Luyện líu lưỡi (sj)</h3><p style="margin:6px 0;font-weight:700;font-size:1.15rem">${esc(TWISTER.sv)}</p><p class="small muted" style="margin:0 0 8px">${esc(TWISTER.vi)}</p>${spk(TWISTER.sv, true)}</section></div>`;
-    if (sec === 'abc') return h + `<section class="card"><h3>🔤 Bảng chữ cái, bấm để nghe</h3><div class="letters" style="margin-top:10px">${ALPHABET.map(l => `<button class="${'ÅÄÖ'.includes(l) ? 'sp' : ''}" data-say="${l}" data-rate="0.75">${l}</button>`).join('')}</div>
-      <p class="small muted" style="margin:8px 0 0">3 chữ vàng <b>Å Ä Ö</b> nằm cuối bảng, là chữ cái riêng chứ không phải biến thể của a/o.</p></section>${labRadar()}<section class="card"><h3>🎵 Giai điệu từ (pitch accent)</h3><p class="small" style="margin:6px 0">${esc(MINIMAL_PAIR.note)}</p>${spk(MINIMAL_PAIR.sv)}</section></div>`;
+    if (sec === 'abc') return h + `${labRadar()}<section class="card"><h3>🎵 Giai điệu từ (pitch accent)</h3><p class="small" style="margin:6px 0">${esc(MINIMAL_PAIR.note)}</p>${spk(MINIMAL_PAIR.sv)}</section></div>`;
     h += `<section class="card"><h3>✍️ Nghe & Gõ lại (Dictation)</h3>`;
     if (!D.dictId) {
       h += `<p class="small muted" style="margin:4px 0 8px">Nghe câu (thử 0.75× trước), gõ lại đúng chính tả. Chấm từng ký tự.</p>${DICTATION.map((d, i) => `<button class="card flat topic" style="margin-bottom:6px" data-act="dict-open" data-v="${d.id}"><span class="ic">${(S.dict[d.id] || 0) >= 97 ? '✅' : '🎧'}</span><span class="grow"><b>Câu ${i + 1}</b> ${lvBadge(d.level)}<span class="small muted" style="display:block">${S.dict[d.id] ? 'Điểm cao nhất: ' + S.dict[d.id] + '%' : 'Chưa làm'}</span></span></button>`).join('')}`;
@@ -5062,7 +5150,7 @@ const TRACKS = {
     if (r === 0) { V.queue.push(id); } V.cur++; V.show = false; V.hint = false;
   }
   function addMoreCards() {
-    const cand = deck().filter(c => !S.cards[c.id]);
+    const cand = deckT().filter(c => !S.cards[c.id]);
     const V = UI.rv; const pick = cand.filter(c => (V.level === 'all' || c.level === V.level) && (V.kind === 'all' || c.kind === V.kind)).slice(0, 5);
     if (!pick.length) { toast('Không còn thẻ mới trong bộ lọc này.'); return; }
     addMany(pick.map(c => c.id)); toast('Đã thêm ' + pick.length + ' thẻ mới vào kho.'); buildQueue();
@@ -5082,8 +5170,8 @@ const TRACKS = {
   function stageIdxCurrent() { for (let i = 0; i < STAGES.length; i++) { if (progressOf(stageItems(STAGES[i]).map(x => x.id)) < 80) return i; } return STAGES.length - 1; }
   function pickQuick() {
     const maxLv = Math.max(...STAGES[stageIdxCurrent()].levels.map(lvIdx));
-    let pool = deck().filter(c => (c.kind === 'phrase' || c.kind === 'partikel') && lvIdx(c.level) <= maxLv);
-    if (!pool.length) pool = deck();
+    let pool = deckT().filter(c => trk() !== 'w' ? c.src === 'word' && (trk() === 'k' || c.level !== 'A1') : (c.kind === 'phrase' || c.kind === 'partikel') && lvIdx(c.level) <= maxLv);
+    if (!pool.length) pool = deckT();
     const fresh = pool.filter(c => !S.qcSeen.includes(c.id)); const src = fresh.length ? fresh : pool;
     return src[Math.floor(Math.random() * src.length)];
   }
@@ -5494,7 +5582,7 @@ const TRACKS = {
   /* ---------- 5e) Micro-Sprint ---------- */
   function sprintStart(min) {
     const newN = min === 5 ? 3 : min === 10 ? 6 : 9; const maxLv = Math.max(...STAGES[stageIdxCurrent()].levels.map(lvIdx));
-    const pick = deck().filter(c => !S.cards[c.id] && lvIdx(c.level) <= maxLv).slice(0, newN); if (pick.length) addMany(pick.map(c => c.id));
+    const pick = deckT().filter(c => !S.cards[c.id] && lvIdx(c.level) <= maxLv).slice(0, newN); if (pick.length) addMany(pick.map(c => c.id));
     UI.rv.level = 'all'; UI.rv.kind = 'all'; UI.rv.sub = 'srs'; UI.rv.hint = false; buildQueue();
     UI.sp = { end: Date.now() + min * 60000, min, reviewed: 0, xp0: S.xp, done: false };
     clearInterval(UI.spT); UI.spT = setInterval(sprintTick, 1000); UI.tab = 'review'; render();
@@ -5624,7 +5712,10 @@ QUY TẮC BẮT BUỘC:
       case 'mp-close': UI.lab.mp = null; render(true); break;
       case 'rec-target': recReset(); REC.target = +v; render(true); break;
       case 'lab-sec': if (UI.lab.sec !== v) { recReset(); UI.lab.sec = v; } render(true); break;
-      case 'lab-snd': UI.ss = null; if (UI.tab !== 'lab') { UI.lab.sec = 'am'; } if (UI.lab.snd !== v) recReset(); UI.lab.snd = v; if (UI.tab === 'lab') render(true); else go('lab'); break;
+      case 'pr-open': UI.ss = null; recReset(); UI.lab.sec = 'am'; UI.lab.les = v || null; UI.lab.pz = null; UI.rf = 0; go('lab'); break;
+      case 'pz-go': UI.lab.pz = prQuizBuild(prLes()); render(true); speak(UI.lab.pz.q[0].a, 0.75); break;
+      case 'pz-ans': { const Q = UI.lab.pz; if (Q && Q.ans == null) { Q.ans = +v; if (Q.q[Q.i].o[Q.ans] === Q.q[Q.i].a) { Q.right++; addXP(1); } render(true); } break; }
+      case 'pz-next': { const Q = UI.lab.pz; Q.i++; Q.ans = null; if (Q.i >= Q.q.length) { const pct = Math.round(100 * Q.right / Q.q.length); if (pct > (S.pr[Q.x] || 0)) S.pr[Q.x] = pct; if (S.pr[Q.x] == null) S.pr[Q.x] = pct; jrAdd('lab', 1); save(); } render(true); if (Q.q[Q.i]) speak(Q.q[Q.i].a, 0.75); break; }
       case 'lab-quiz': UI.lab.sec = 'tai'; UI.lab.pq = null; go('lab'); pronClick('pq-start'); break;
       case 'rec-start': recStart(); break;
       case 'rec-stop': recStop(); break;
@@ -5685,10 +5776,11 @@ QUY TẮC BẮT BUỘC:
       case 'vocab': UI.rv.sub = 'srs'; UI.rv.queue = null; UI.rv.test = null; go('review'); break;
       case 'src': UI.rv.sub = 'src'; go('review'); break;
       case 'type': ensureTy(); go('type'); break;
-      case 'lab': UI.lab.sec = 'am'; go('lab'); break;
+      case 'lab': UI.lab.sec = 'am'; UI.lab.les = null; go('lab'); break;
       default: go(k);
     }
   }
+  const okNav = k => trk() === 'w' || (k !== 'chunk' && (trk() !== 'k' || k !== 'eng'));
   function navActive(k) {
     const t = UI.tab, L = UI.lessons;
     if (k === 'home') return t === 'dash';
@@ -5706,7 +5798,7 @@ QUY TẮC BẮT BUỘC:
     const lvl = S.placement && S.placement.level !== 'A0' ? S.placement.level : S.path.tr === 't' ? 'A2' : STAGES[stageIdxCurrent()].label;
     if (!getComputedStyle(el).display || getComputedStyle(el).display === 'none') return;
     setHTML('side', `<div class="s-logo"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#FECC02"/><rect x="9" width="5" height="32" fill="#005293"/><rect y="13" width="32" height="5" fill="#005293"/></svg><div>Svenska Hack<small>Học bằng tiếng Việt</small></div></div>
-      <div class="s-nav">${NAV.map(n => `${n.sep ? `<div class="s-sep">${esc(n.sep)}</div>` : ''}<button class="s-it ${navActive(n.k) ? 'on' : ''}" data-act="nav" data-v="${n.k}" ${navActive(n.k) ? 'aria-current="page"' : ''}><i style="background:${n.c}">${n.e}</i><span>${esc(n.l)}</span>${n.k === 'vocab' && dueCount() ? `<b class="dn">${dueCount() > 99 ? '99+' : dueCount()}</b>` : ''}</button>`).join('')}</div>
+      <div class="s-nav">${NAV.filter(n => okNav(n.k)).map(n => `${n.sep ? `<div class="s-sep">${esc(n.sep)}</div>` : ''}<button class="s-it ${navActive(n.k) ? 'on' : ''}" data-act="nav" data-v="${n.k}" ${navActive(n.k) ? 'aria-current="page"' : ''}><i style="background:${n.c}">${n.e}</i><span>${esc(n.l)}</span>${n.k === 'vocab' && dueCount() ? `<b class="dn">${dueCount() > 99 ? '99+' : dueCount()}</b>` : ''}</button>`).join('')}</div>
       <div class="s-prof"><div class="row" style="flex-wrap:nowrap"><div class="av">🇸🇪</div><div class="grow" style="min-width:0"><b class="nm">${esc(S.name)}</b><div class="tiny muted">Trình độ ${esc(lvl)}</div></div><button class="ibtn2" data-act="open-settings" aria-label="Cài đặt">⚙️</button></div>
         <div class="grid2" style="margin-top:8px;gap:8px"><div class="mini"><b>🔥 ${shownStreak()}</b><span>ngày liền</span></div><div class="mini"><b>⭐ ${monthXP()}</b><span>XP tháng</span></div></div></div>`);
   }
@@ -5717,7 +5809,7 @@ QUY TẮC BẮT BUỘC:
   function jrAdd(k, n) { const j = jr(); j.c[k] = (j.c[k] || 0) + (n || 1); save(); }
   function jrSteps() {
     const st = STAGES[stageIdxCurrent()]; const due = dueCount(); const j = jr();
-    const topics = TOPICS.filter(t => t.stage === st.id).map(t => ({ t, p: progressOf(deck().filter(c => c.topic === t.id && c.src === 'word').map(x => x.id)) })).sort((a, b) => a.p - b.p);
+    const topics = TOPICS.filter(t => t.stage === st.id && okTopic(t)).map(t => ({ t, p: progressOf(deck().filter(c => c.topic === t.id && c.src === 'word').map(x => x.id)) })).sort((a, b) => a.p - b.p);
     const tp = topics.length ? topics[0].t : TOPICS[0];
     const defs = [
       { k: 'review', need: 5, e: '🗂️', t: 'Từ vựng', s: due ? due + ' thẻ đến hạn' : 'Thêm thẻ mới', col: '#e3dcff' },
@@ -5754,8 +5846,8 @@ QUY TẮC BẮT BUỘC:
   /* ---------- Trang chủ mới ---------- */
   function tyPoolAll() {
     const seen = new Set(); const out = [];
-    deck().forEach(c => { const k = (c.exsv || '').trim(); if (k && c.exvi && !seen.has(k) && c.src !== 'chunk') { seen.add(k); out.push({ sv: k, vi: c.exvi, level: c.level }); } });
-    DICTATION.forEach(d => { if (d.sv && d.vi && !seen.has(d.sv)) { seen.add(d.sv); out.push({ sv: d.sv, vi: d.vi, level: d.level }); } });
+    deckT().forEach(c => { const k = (c.exsv || '').trim(); if (k && c.exvi && !seen.has(k) && c.src !== 'chunk') { seen.add(k); out.push({ sv: k, vi: c.exvi, level: c.level }); } });
+    DICTATION.filter(d => trk() === 'w' || lvIdx(d.level) <= (trk() === 'k' ? 0 : 1)).forEach(d => { if (d.sv && d.vi && !seen.has(d.sv)) { seen.add(d.sv); out.push({ sv: d.sv, vi: d.vi, level: d.level }); } });
     return out;
   }
   function catCards() {
@@ -5796,7 +5888,7 @@ QUY TẮC BẮT BUỘC:
 
   /* ---------- Gõ câu ---------- */
   function ensureTy() {
-    const T = UI.ty; const key = T.lv + '/' + deck().length;
+    const T = UI.ty; const key = T.lv + '/' + deck().length + trk();
     if (T.key !== key) { T.key = key; T.pool = shuffle(tyPoolAll().filter(x => T.lv === 'all' || x.level === T.lv)); T.i = 0; T.txt = ''; T.res = null; T.hint = false; }
     if (!T.pool.length) T.pool = shuffle(tyPoolAll());
   }
@@ -6172,7 +6264,7 @@ QUY TẮC BẮT BUỘC:
 
 
   /* ---------- hội thoại: chọn bản 1/2, nghe cả đoạn ---------- */
-  const dTopics = () => TOPICS.filter(t => t.dialog && t.dialog.length);
+  const dTopics = () => TOPICS.filter(t => t.dialog && t.dialog.length && okTopic(t));
   function dlgOf(t, n) { return +n === 2 && t.dialog2 ? t.dialog2 : t.dialog; }
   function playLines(lines) {
     const tok = Date.now(); UI.lpTok = tok; try { sayStop(); } catch (e) { /* bỏ qua */ }
@@ -6197,7 +6289,7 @@ QUY TẮC BẮT BUỘC:
   const PN_BAI = ['← Bài trước', 'Bài sau →'];
   function viewLessonCards() {
     const h = viewLessonCards0(); const L = UI.lessons; if (!L.topic) return h;
-    const b = pnBar('les', TOPICS.findIndex(x => x.id === L.topic), TOPICS.length, false, PN_BAI); return b + h + b;
+    const b = pnBar('les', TOPICS.filter(okTopic).findIndex(x => x.id === L.topic), TOPICS.filter(okTopic).length, false, PN_BAI); return b + h + b;
   }
   function viewRead() {
     const h = viewRead0(); const R = UI.rd; if (!R.topic) return h;
@@ -6214,8 +6306,8 @@ QUY TẮC BẮT BUỘC:
     const step = (list, id) => { const i = list.findIndex(x => x.id === id); const j = i + d; return j >= 0 && j < list.length ? list[j] : null; };
     const wrapStep = (list, id) => { const i = list.findIndex(x => x.id === id); return list[(i + d + list.length) % list.length]; };
     switch (k) {
-      case 'snd': { const n = wrapStep(sndList(), sndCur().id); stopSay(); recReset(); UI.lab.snd = n.id; render(); return true; }
-      case 'les': { const n = step(TOPICS, UI.lessons.topic); if (n) { UI.lessons.topic = n.id; UI.lessons.stage = n.stage; jrAdd('lesson', 1); render(); } return true; }
+      case 'pr': { const n = step(PRON_C, UI.lab.les); if (n) { stopSay(); recReset(); UI.lab.pz = null; UI.lab.les = n.id; render(); } return true; }
+      case 'les': { const n = step(TOPICS.filter(okTopic), UI.lessons.topic); if (n) { UI.lessons.topic = n.id; UI.lessons.stage = n.stage; jrAdd('lesson', 1); render(); } return true; }
       case 'rd': { const n = step(dTopics(), UI.rd.topic); if (n) { UI.rd.topic = n.id; UI.rd.rev = {}; UI.rd.play = 0; UI.rd.tok = 0; stopSay(); render(); } return true; }
       case 'dlgt': { const n = step(dTopics(), T.topic); if (n) { tkOpen(n.id, T.dn); render(); } return true; }
       case 'dlgl': {
@@ -6402,7 +6494,7 @@ QUY TẮC BẮT BUỘC:
   }
 
   /* ---------- Nhại giọng (shadowing) ---------- */
-  function shPool() { const S2 = UI.tk.sh; const key = S2.lv + '/' + deck().length; if (S2.key !== key) { S2.key = key; S2.pool = shuffle(tyPoolAll().filter(x => (S2.lv === 'all' || x.level === S2.lv) && x.sv.split(' ').length <= 12)); S2.i = 0; resetAttempt(); } if (!S2.pool.length) S2.pool = shuffle(tyPoolAll()); return S2; }
+  function shPool() { const S2 = UI.tk.sh; const key = S2.lv + '/' + deck().length + trk(); if (S2.key !== key) { S2.key = key; S2.pool = shuffle(tyPoolAll().filter(x => (S2.lv === 'all' || x.level === S2.lv) && x.sv.split(' ').length <= 12)); S2.i = 0; resetAttempt(); } if (!S2.pool.length) S2.pool = shuffle(tyPoolAll()); return S2; }
   function viewShadow() {
     const T = UI.tk; const Q = shPool(); const q = Q.pool[Q.i % Q.pool.length];
     return `<section class="card"><h3>🦜 Nhại giọng (Shadowing)</h3><p class="small muted" style="margin:4px 0 8px">Nghe câu mẫu, <b>nói lại ngay</b> với đúng nhịp và ngữ điệu. Lặp 2–3 lần mỗi câu, ngắn mà hiệu quả.</p>${chips([['all', 'Mọi cấp'], ...LEVELS.map(l => [l, l])], Q.lv, 'tk-shlv')}</section>
@@ -6415,7 +6507,7 @@ QUY TẮC BẮT BUỘC:
 
   /* ---------- Nghe hiểu ---------- */
   function lsStart(lv) {
-    const pool = shuffle(LISTEN.filter(x => lv === 'all' || x.lv === lv)).slice(0, 8);
+    const pool = shuffle(LISTEN.filter(x => (lv === 'all' || x.lv === lv) && (trk() === 'w' || lvIdx(x.lv) <= (trk() === 'k' ? 0 : 1)))).slice(0, 8);
     UI.tk.ls = { lv, pool, i: 0, ans: null, score: 0, hideQ: UI.tk.ls ? UI.tk.ls.hideQ : true, done: false, opts: null, xp: 0, hist: {} }; lsQ();
   }
   function lsQ() { const L = UI.tk.ls; const q = L.pool[L.i]; const h = L.hist[L.i]; if (h) { L.opts = h.opts; L.ans = h.ans; } else { L.opts = shuffle(q.o.map((_, k) => k)); L.ans = null; L.hist[L.i] = { opts: L.opts, ans: null }; } speak(q.q, 0.9); }
@@ -6516,7 +6608,7 @@ Bắt đầu ngay bằng câu mở đầu của bạn.`;
     const act = el.getAttribute('data-act'); const v = el.getAttribute('data-v'); const id = el.getAttribute('data-id');
     const L = UI.lessons;
     switch (act) {
-      case 'tab': UI.ss = null; if (v === 'review') { UI.rv.sub = 'srs'; UI.rv.queue = null; UI.rv.test = null; } UI.pw = null; go(v); break;
+      case 'tab': UI.ss = null; if (v === 'lab') { recReset(); UI.lab.sec = 'am'; UI.lab.les = null; } if (v === 'review') { UI.rv.sub = 'srs'; UI.rv.queue = null; UI.rv.test = null; } UI.pw = null; go(v); break;
       case 'goto-review': UI.rv.sub = 'srs'; UI.rv.queue = null; go('review'); break;
       case 'stage-go': L.stage = v; L.v2stage = v; L.topic = null; L.sub = 'cards'; go('lessons'); break;
       case 'qc-open': qcOpen(); break;
@@ -6633,6 +6725,12 @@ Bắt đầu ngay bằng câu mở đầu của bạn.`;
     });
     out.left = WORDS.filter(w => !used.has(w.id)).map(w => w.sv); return out;
   }
+  /* trẻ em chỉ gặp nội dung thuộc lộ trình của mình, không gặp từ đội xe, email, công sở */
+  const WORK_T = ['fleet', 'v_fleet', 'work', 'email']; const okMemo = {}; const baseIds = new Set(WORDS.map(w => w.id)); /* thẻ người dùng tự nạp thì luôn cho hiện */
+  function okSet() { const k = trk(); if (k === 'w') return null; if (okMemo[k]) return okMemo[k]; const ids = new Set(), tp = new Set(); (k === 'k' ? ['k'] : ['k', 't']).forEach(z => { trMemo[z] || (trMemo[z] = buildSess(TRACKS[z])); TRACKS[z].path.forEach(w => { w.ids.forEach(i => ids.add(i)); w.d.forEach(d => tp.add(d[0])); w.w.forEach(x => tp.add(x[0] === '@' ? x.slice(1) : x.slice(0, x.indexOf(':')))); }); }); WORK_T.forEach(x => tp.delete(x)); return (okMemo[k] = { ids, tp }); }
+  const okCard = c => { const o = okSet(); return !o || !!S.cards[c.id] || o.ids.has(c.id) || (c.src === 'word' && !baseIds.has(c.id)) || (trk() === 't' && ((c.src === 'partikel' && lvIdx(c.level) <= 2) || c.src === 'kv')); };
+  const okTopic = t => { const o = okSet(); return !o || o.tp.has(t.id); };
+  const deckT = () => deck().filter(okCard);
   const wordById = id => WORDS.find(w => w.id === id);
   const STEP = {
     rev: { e: '🗂️', t: 'Ôn thẻ đến hạn', m: 4 }, new: { e: '✨', t: 'Từ mới', m: 7 }, listen: { e: '🎧', t: 'Nghe hội thoại', m: 4 }, speak: { e: '🎙️', t: 'Nói hội thoại', m: 6 }, gram: { e: '📐', t: 'Ngữ pháp', m: 10 },
@@ -6666,7 +6764,7 @@ Bắt đầu ngay bằng câu mở đầu của bạn.`;
       case 'gram': UI.gr = { mode: 'unit', u: st.u }; L.sub = 'gram'; return go('lessons');
       case 'listen': UI.rd.topic = st.d[0]; UI.rd.dn = st.d[1]; UI.rd.rev = {}; UI.rd.play = 0; UI.rd.mode = 'both'; return go('read');
       case 'speak': UI.tk.sub = 'dlg'; tkOpen(st.d[0], st.d[1]); return go('role');
-      case 'type': { const T = UI.ty; T.lv = 'all'; ensureTy(); T.key = T.lv + '/' + deck().length; T.pool = sentPool(s, 6); T.i = 0; T.txt = ''; T.res = null; T.hint = false; return go('type'); }
+      case 'type': { const T = UI.ty; T.lv = 'all'; ensureTy(); T.key = T.lv + '/' + deck().length + trk(); T.pool = sentPool(s, 6); T.i = 0; T.txt = ''; T.res = null; T.hint = false; return go('type'); }
       case 'v2': { const lv = wkOf(s).ph === 'P1' || trk() === 'k' ? 'A1' : 'A2'; const list = V2.filter(e => e.level === lv || e.level === 'A1'); const e = list.find(x => !S.v2[x.id]) || list[s.w % list.length]; openV2(e.id); return go('lessons'); }
       case 'biff': { const e = BIFF.find(x => !S.v2[x.id]) || BIFF[s.w % BIFF.length]; openBiff(e.id); return go('lessons'); }
       case 'chunk': L.sub = 'chunk'; return go('lessons');
@@ -6690,7 +6788,7 @@ Bắt đầu ngay bằng câu mở đầu của bạn.`;
   }
   function ssFinish() {
     const X = UI.ss; const s = SESS.find(x => x.id === X.id); const first = !ssDone(s.id);
-    pth().done[s.id] = [dateStr(), X.sk]; S.ss = null; X.fin = true; if (first) addXP(10); save(); if (SY.doc) sySoon(500); go('sess');
+    pth().done[s.id] = [dateStr(), X.sk]; S.ss = null; X.fin = true; if (first) addXP(10); save(); try { if (GH && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { /* bỏ qua */ }); } catch (e) { /* bỏ qua */ } if (SY.doc) sySoon(500); go('sess');
   }
   function ssExit() { const X = UI.ss; UI.ss = null; UI.rv.queue = null; UI.rv.test = null; UI.v2ex = null; UI.bf = null; tkStopAll(); try { sayStop(); } catch (e) { /* bỏ qua */ } if (X && !X.fin) toast('Đã lưu chỗ đang học. Lần sau bấm "Học tiếp".'); go('dash'); }
 
@@ -6835,7 +6933,7 @@ Bắt đầu ngay bằng câu mở đầu của bạn.`;
     const s = curSess(); const td = doneToday(); const fresh = !Object.keys(pth().done).length && !pth().from && !S.ss; const due = revIds().length;
     let h = '<div class="stack home">';
     if (fresh && iosWeb()) h += '<section class="card flat"><b>Trên iPhone: thêm vào màn hình chính trước khi học</b><p class="small muted" style="margin:4px 0 0">Bấm nút Chia sẻ của Safari, chọn "Thêm vào MH chính", rồi học từ biểu tượng đó. Biểu tượng và Safari lưu tiến độ riêng, nên hãy chọn một chỗ ngay từ đầu.</p></section>';
-    if (!s) h += `<section class="card today"><h1>Đã xong cả lộ trình 🏆</h1><p>Giữ thói quen: mỗi ngày ôn thẻ, nghe 10 phút tiếng Thụy Điển thật và nói chuyện với AI.</p><button class="btn accent block" data-act="nav" data-v="role">Luyện nói</button></section>`;
+    if (!s) h += `<section class="card today"><h1>Đã xong cả lộ trình 🏆</h1><p>${trk() === 'k' ? 'Bạn đã có nền A1. Bước tiếp theo là lộ trình 12 tuần dành cho người đã nói được cơ bản.' : 'Giữ thói quen: mỗi ngày ôn thẻ và nghe, đọc 10 phút tiếng Thụy Điển thật.'}</p>${trk() === 'k' ? '<button class="btn accent block" data-act="trk" data-v="t">Sang lộ trình tiếp theo →</button>' : '<div class="row"><button class="btn accent grow" data-act="nav" data-v="src">Nguồn nghe, đọc thật</button><button class="btn grow" data-act="nav" data-v="role">Luyện nói</button></div>'}</section>`;
     else if (td.length && !S.ss) {
       h += `<section class="card today"><div class="small">Hôm nay</div><h1>Xong buổi hôm nay ✓</h1><p>Mai học tiếp Tuần ${s.w} · Buổi ${s.k}: ${esc(s.t)}.</p><div class="row"><button class="btn accent grow" data-act="cm-open">🎧 Nghe thụ động</button><button class="btn grow" data-act="ss-start" data-v="${s.id}">Học luôn buổi tới</button></div></section>`;
     } else {
@@ -6844,17 +6942,24 @@ Bắt đầu ngay bằng câu mở đầu của bạn.`;
         <ol class="hsteps">${s.steps.map((x, i) => (x.t === 'rev' && !due && !res) ? '' : `<li class="${res && i < S.ss.i ? 'on' : ''}"><i>${res && i < S.ss.i ? '✓' : STEP[x.t].e}</i>${esc(x.t === 'rev' && due ? 'Ôn ' + Math.min(trk() === 'k' ? 12 : 20, due) + ' thẻ đến hạn' : stepName(x))}</li>`).join('')}</ol>
         <button class="btn accent block" style="min-height:54px;font-size:1.1rem" data-act="ss-start" data-v="${s.id}">${res ? 'Học tiếp bước ' + (S.ss.i + 1) + ' →' : fresh ? 'Bắt đầu buổi đầu tiên →' : 'Bắt đầu buổi hôm nay →'}</button></section>`;
     }
-    h += `<section class="card"><div class="row between" style="flex-wrap:nowrap"><b>👄 Luyện phát âm</b><button class="lnk small" data-act="nav" data-v="lab">Xem tất cả</button></div><p class="small muted" style="margin:4px 0 8px">Chọn một âm khó, nghe mẫu rồi nói theo.</p>${sndTiles('')}<button class="btn block" style="margin-top:10px" data-act="lab-quiz">🎧 Thử tai 8 câu</button></section>`;
+    { const c = prCur(); h += `<section class="card"><div class="row between" style="flex-wrap:nowrap"><b>👄 Phát âm</b><button class="lnk small" data-act="nav" data-v="lab">Xem ${PRON_C.length} bài</button></div><p class="small muted" style="margin:4px 0 8px">Bảng chữ cái, chạm để nghe:</p>${abcGrid()}<button class="btn primary block" style="margin-top:12px" data-act="pr-open" data-v="${c ? c.id : ''}">${c ? 'Bài ' + (PRON_C.indexOf(c) + 1) + '/' + PRON_C.length + ': ' + esc(c.t) + ' →' : 'Xong cả ' + PRON_C.length + ' bài 🏆 Ôn lại'}</button></section>`; }
     if (fresh) h += `<section class="card flat"><b>Đã biết chút tiếng Thụy Điển?</b><p class="small muted" style="margin:4px 0 8px">Làm 10 câu trong 2 phút, app đề xuất nên bắt đầu từ tuần nào.</p><button class="btn sm" data-act="pt-open">Kiểm tra trình độ</button></section>
       <section class="card flat"><b>Kiểm tra loa trước khi học</b><p class="small muted" style="margin:4px 0 8px">Bấm nghe thử. Không có tiếng thì tắt chế độ im lặng và tăng âm lượng.</p><div class="row">${spk('Hej! Jag heter Anna.')}<button class="lnk small" data-act="open-settings">Vẫn không nghe được?</button></div></section>`;
     else {
       h += `<section class="card">${weekDots()}<div class="row between small" style="margin-top:10px"><span>🔥 <b>${shownStreak()}</b> ngày liền</span><span><b>${learnedWords()}</b> từ đã học</span><span><b>${SESS.filter(x => ssDone(x.id)).length}</b>/${SESS.length} buổi</span></div></section>
       <section class="card"><b>Hôm nay bận?</b><p class="small muted" style="margin:4px 0 8px">Chỉ cần ôn thẻ là đủ giữ nhịp, đừng bỏ hẳn một ngày.</p><div class="row"><button class="btn grow" data-act="nav" data-v="vocab">🗂️ Ôn 5 phút${due ? ' (' + due + ')' : ''}</button><button class="btn grow" data-act="cm-open">🎧 Chỉ nghe</button></div></section>`;
     }
-    h += bkBanner() + `<button class="card topic" data-act="tab" data-v="path"><span class="ic">🗺️</span><span class="grow"><b>Xem cả lộ trình ${PTH.length} tuần</b><span class="small muted" style="display:block">Học gì trước, học gì sau, và cách học</span></span></button><button class="lnk small" data-act="trk-open" style="align-self:center">${TRACKS[trk()].e} ${esc(TRACKS[trk()].t)} · Đổi lộ trình</button></div>`;
+    h += bkBanner() + `<button class="card topic" data-act="tab" data-v="path"><span class="ic">🗺️</span><span class="grow"><b>Xem cả lộ trình ${PTH.length} tuần</b><span class="small muted" style="display:block">Học gì trước, học gì sau, và cách học</span></span></button><div class="row between" style="padding:0 4px"><button class="lnk small" data-act="trk-open">${TRACKS[trk()].e} Đổi lộ trình</button>${fresh ? '' : '<button class="lnk small" data-act="rep">📤 Gửi tiến độ cho người nhà</button>'}</div></div>`;
     return h;
   };
 
+  /* gửi tiến độ cho người nhà: chỉ là một đoạn chữ, không qua máy chủ nào */
+  function report() {
+    const T = TRACKS[trk()]; const c = curSess(); const dn = SESS.filter(s => ssDone(s.id)).length; let d7 = 0, m7 = 0; for (let i = 0; i < 7; i++) { const d = new Date(); d.setDate(d.getDate() - i); const k = dateStr(d); if ((S.days[k] || 0) > 0) d7++; m7 += S.secs[k] || 0; }
+    const wk = PTH.filter(w => pth().wk[wkKey(w.n)] != null).map(w => 'T' + w.n + ' ' + pth().wk[wkKey(w.n)] + '%'); const map = byIdCache(); const hard = Object.keys(S.cards).filter(id => map[id] && S.cards[id].lapses >= 2).sort((a, b) => S.cards[b].lapses - S.cards[a].lapses).slice(0, 6).map(id => map[id].sv); const tt = Object.keys(S.tests || {}).map(k => k + ' ' + S.tests[k] + '%'); const n = new Date();
+    return ['📘 Tiến độ học tiếng Thụy Điển, ' + n.getDate() + '/' + (n.getMonth() + 1) + '/' + n.getFullYear(), S.name && S.name !== 'Học viên' ? 'Người học: ' + S.name : '', 'Lộ trình: ' + T.t, c ? 'Đang ở: Tuần ' + c.w + '/' + PTH.length + ', buổi ' + c.k : 'Đã xong cả lộ trình', 'Đã xong: ' + dn + '/' + SESS.length + ' buổi, ' + learnedWords() + ' từ', '7 ngày qua: học ' + d7 + ' ngày, khoảng ' + Math.round(m7 / 60) + ' phút', 'Chuỗi ngày liền: ' + shownStreak(), 'Phát âm: ' + prN() + '/' + PRON_C.length + ' bài', wk.length ? 'Kiểm tra tuần: ' + wk.slice(-6).join(', ') : '', tt.length ? 'Thi hết cấp: ' + tt.join(', ') : '', hard.length ? 'Từ hay quên: ' + hard.join(', ') : ''].filter(Boolean).join('\n');
+  }
+  async function shareReport() { const t = report(); if (navigator.share) { try { await navigator.share({ text: t }); return; } catch (e) { if (e && e.name === 'AbortError') return; } } copyText(t, 'Đã sao chép tiến độ. Dán vào Zalo hoặc tin nhắn để gửi.'); }
   const guideW = () => `<details class="card guide"><summary><b>📘 Cách học để có kết quả (đọc 1 phút)</b></summary><ol>
         <li><b>Mỗi ngày 1 buổi, 15–25 phút.</b> Học đều hơn học nhiều. Lỡ một ngày thì học tiếp buổi đang dở, không học bù gấp đôi.</li>
         <li><b>Mỗi tuần một nhịp cố định:</b> buổi 1 nghe, buổi 2 ngữ pháp, buổi 3 luyện tai và gõ, buổi 4 nói, buổi 5 phản xạ câu, buổi 6 nói và kiểm tra. Ngày thứ 7 nghỉ, chỉ ôn thẻ.</li>
@@ -6882,11 +6987,11 @@ Bắt đầu ngay bằng câu mở đầu của bạn.`;
 
   /* ---------- Kho bài: mọi công cụ, dùng khi muốn tự luyện thêm ---------- */
   VIEWS.hub = function () {
-    const grp = [['Học thêm', [['lessons', '📖', 'Bài học theo chủ đề', TOPICS.length + ' chủ đề, có hội thoại'], ['grammar', '📐', 'Giáo trình ngữ pháp', GRAM.length + ' bài'], ['read', '📰', 'Đọc & dịch', 'Hội thoại song ngữ'], ['chunk', '💼', 'Mẫu câu công sở', CHUNKS.length + ' mẫu'], ['eng', '🇬🇧', 'Mượn sức tiếng Anh', 'Từ cùng gốc, bạn giả'], ['lego', '🧱', 'Xưởng Lego', 'Từ ghép, cụm động từ']]],
+    const grp = [['Học thêm', [['lessons', '📖', 'Bài học theo chủ đề', TOPICS.filter(okTopic).length + ' chủ đề, có hội thoại'], ['grammar', '📐', 'Giáo trình ngữ pháp', GRAM.length + ' bài'], ['read', '📰', 'Đọc & dịch', 'Hội thoại song ngữ'], ['chunk', '💼', 'Mẫu câu công sở', CHUNKS.length + ' mẫu'], ['eng', '🇬🇧', 'Mượn sức tiếng Anh', 'Từ cùng gốc, bạn giả'], ['lego', '🧱', 'Xưởng Lego', 'Từ ghép, cụm động từ']]],
       ['Luyện phản xạ', [['type', '⌨️', 'Gõ câu', 'Nhìn nghĩa, gõ câu'], ['role', '🎙️', 'Giao tiếp', 'Hội thoại, nhại giọng, AI']]],
       ['Tra cứu & nguồn ngoài', [['dict', '📕', 'Từ điển', 'Từ và ngữ pháp trong app'], ['src', '🎬', 'Video & nguồn học', RESOURCES.length + ' nguồn chọn lọc']]]];
     return `<div class="stack"><section class="card flat"><h1 style="font-size:1.4rem;margin:0">🧰 Kho bài</h1><p class="small muted" style="margin:4px 0 0">Dùng khi muốn luyện thêm. Buổi học hằng ngày đã tự lấy bài từ đây, bạn không bắt buộc phải vào.</p></section>
-      ${grp.map(g => `<h3 style="margin:6px 2px 0">${g[0]}</h3><div class="hub">${g[1].map(x => `<button class="card" data-act="nav" data-v="${x[0]}"><span class="ic">${x[1]}</span><b>${esc(x[2])}</b><span class="small muted">${esc(x[3])}</span></button>`).join('')}</div>`).join('')}
+      ${grp.map(g => `<h3 style="margin:6px 2px 0">${g[0]}</h3><div class="hub">${g[1].filter(x => okNav(x[0])).map(x => `<button class="card" data-act="nav" data-v="${x[0]}"><span class="ic">${x[1]}</span><b>${esc(x[2])}</b><span class="small muted">${esc(x[3])}</span></button>`).join('')}</div>`).join('')}
       ${dashExtras()}</div>`;
   };
 
@@ -6905,6 +7010,7 @@ Bắt đầu ngay bằng câu mở đầu của bạn.`;
       case 'ss-skip': X.sk++; ssGo(X.i + 1); return true;
       case 'ss-prev': { const s = SESS.find(x => x.id === X.id); let i = X.i - 1; while (i > 0 && s.steps[i].t === 'rev' && !revIds().length) i--; if (i === 0 && s.steps[0].t === 'rev' && !revIds().length) i = 1; ssGo(Math.max(0, i)); return true; }
       case 'trk': { const P = pth(); const o = P.tr; UI.tp = false; if (o !== v) { if (o) P.fr[o] = P.from; P.tr = v; P.from = P.fr[v] || 0; S.ss = null; UI.pw = null; useTrack(); save(); const c = curSess(); if (c) auSess(c); } go('dash'); return true; }
+      case 'rep': shareReport(); return true;
       case 'trk-open': UI.tp = true; go('dash'); return true;
       case 'trk-x': UI.tp = false; go('dash'); return true;
       case 'tx-all': if (Z.on >= 0) { Z.on = -1; sayStop(); render(true); } else txPlay(0); return true;
@@ -6937,7 +7043,7 @@ Bắt đầu ngay bằng câu mở đầu của bạn.`;
     const nw = a.ts >= b.ts ? a : b, od = nw === a ? b : a; const o = sanitizeState(JSON.parse(JSON.stringify(nw)));
     const mx = (x, y) => { const r = Object.assign({}, x); Object.keys(y || {}).forEach(k => { r[k] = Math.max(r[k] || 0, y[k] || 0); }); return r; };
     Object.keys(od.cards).forEach(k => { const x = o.cards[k], y = od.cards[k]; if (!x || (y.rep + y.lapses * 2 > x.rep + x.lapses * 2 && y.due > x.due)) o.cards[k] = y; });
-    ['days', 'secs', 'gram', 'tests', 'role'].forEach(k => { o[k] = mx(nw[k], od[k]); });
+    ['days', 'secs', 'gram', 'tests', 'role', 'pr'].forEach(k => { o[k] = mx(nw[k], od[k]); });
     ['v2', 'dict', 'wr'].forEach(k => { o[k] = Object.assign({}, od[k], nw[k]); });
     Object.keys(od.rl || {}).forEach(k => { const x = o.rl[k]; if (!x || od.rl[k][0] > x[0]) o.rl[k] = od.rl[k]; });
     ['xp', 'typed', 'mpBest', 'pqBest'].forEach(k => { o[k] = Math.max(nw[k] || 0, od[k] || 0); });
